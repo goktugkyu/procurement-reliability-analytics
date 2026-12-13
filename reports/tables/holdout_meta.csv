@@ -1,0 +1,13 @@
+,value
+decision_date,2018-07-01 00:00:00+00:00
+train_items,54426
+train_categories_with_horizon,15
+train_vendor_cells_with_horizon,144
+test_candidates,102153
+test_retro_excluded,723
+test_no_category_horizon,83
+test_evaluated,101347
+test_items_with_vendor_horizon,76257
+common_population,91725
+common_share_of_test,0.9050588571936021
+train_received_after_decision,392

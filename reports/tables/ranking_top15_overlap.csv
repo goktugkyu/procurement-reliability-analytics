@@ -1,0 +1,5 @@
+,rank_value_days,rank_horizon,rank_variability,rank_horizon_x_items
+rank_value_days,15,8,5,8
+rank_horizon,8,15,9,6
+rank_variability,5,9,15,3
+rank_horizon_x_items,8,6,3,15

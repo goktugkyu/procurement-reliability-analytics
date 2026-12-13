@@ -1,0 +1,13 @@
+,value
+cells primary rule,419.0
+cells benchmark ok,417.0
+flag_horizon,86.0
+flag_variability,16.0
+flag_slow,184.0
+flag_faster,130.0
+expected false flags per type if no real differences (2.5% one-sided),10.5
+candidates (benchmark ok + horizon flag),86.0
+retro retained: horizon flags,88.0
+horizon flag agrees primary vs retro retained,0.985781990521327
+cells >= 10 docs (sensitivity),460.0
+horizon flags >= 10 docs,98.0
