@@ -1,0 +1,16 @@
+# Raw and processed data are not version-controlled (raw: download from DOI, see README)
+data/raw/
+data/processed/
+*.xes
+*.xes.gz
+*.csv.gz
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+*.sqlite
+.pytest_cache/
+*.pyc
+.env
+.env.*
+.DS_Store
+Thumbs.db
