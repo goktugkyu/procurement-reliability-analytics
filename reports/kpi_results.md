@@ -1,6 +1,6 @@
 # Phase 2 — KPI results
 
-Dec 13, 2026 · @Göktuğ · revised Dec 16, 2026 after review (decisions D22–D28 in `docs/decision_log.md`)
+Dec 13, 2026 · @Göktuğ · revised Dec 16, 2026 after review (decisions D22–D28 in `docs/decision_log.md`; D28 status terms updated)
 
 ## Summary
 
@@ -8,7 +8,7 @@ Slower-than-peer flags are common; wider-spread flags are rare. Of 417 vendor ×
 
 - **Categories differ more in predictability than in speed.** Trading & End Products has a 7-day median but a 66-day P90. Titanium Dioxides is slow (65-day median) with a moderate spread.
 - **The candidate list depends on how it is ranked.** 86 cells are flagged for a longer planning horizon. Excess horizon × items (the default operational priority) and value-days (the economic alternative) agree only partly (rank correlation 0.62), and value weighting lifts a few high-value, small-excess vendors.
-- **Robustness checks qualify, but do not remove, candidates.** Both checks now run on all 86 candidates. The sub-spend comparison supports the excess for 54 candidates, does not reproduce it for 10, and is inconclusive, unchanged or unavailable for 22. Equal-PO weighting leaves the excess largely in place for 73 and attenuates or reverses it for 13.
+- **Robustness checks qualify, but do not remove, candidates.** Both checks run on all 86 candidates. Within the vendor's main sub-spend area the excess is supported for 54, inconclusive for 17 (12 with a positive, 5 with a non-positive estimate), and shows evidence of a *negative* excess for 5; for 10 the check adds no evidence (4 unchanged, 6 unavailable). Equal-PO weighting leaves the excess largely in place for 73, attenuates it for 7 and makes it non-positive for 6.
 - **Vendor-specific horizons were shorter but covered less at the same percentile.** At P90 they covered 86.2% vs 90.0% of received orders (common population). Vendor P95 reached 91.6% with a shorter average horizon than category P90: a promising historical policy, not a validated optimum.
 
 Everything below is descriptive. *Points for discussion* separates possible actions, which are for you to formulate, from findings; nothing here is causal.
@@ -165,14 +165,14 @@ Top-15 overlap with the default list: 8 for value-days, 6 for excess horizon, 3 
 
 **Robustness indicators** (D28) are computed for **all 86 candidates** and shown next to the ranking; they never remove a candidate.
 
-| Sub-spend check → / Equal-PO weighting ↓ | supported | inconclusive | unsupported | unchanged | unavailable | Total |
-| --- | --- | --- | --- | --- | --- | --- |
-| persists | 48 | 11 | 6 | 3 | 5 | 73 |
-| attenuated | 3 | 0 | 2 | 1 | 1 | 7 |
-| reversed | 3 | 1 | 2 | 0 | 0 | 6 |
-| Total | 54 | 12 | 10 | 4 | 6 | 86 |
+| Sub-spend check → / Equal-PO weighting ↓ | supported | inconclusive, positive est. | inconclusive, non-positive est. | evidence of negative excess | unchanged | unavailable | Total |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| persists | 48 | 11 | 5 | 1 | 3 | 5 | 73 |
+| attenuated | 3 | 0 | 0 | 2 | 1 | 1 | 7 |
+| non-positive | 3 | 1 | 0 | 2 | 0 | 0 | 6 |
+| Total | 54 | 12 | 5 | 5 | 4 | 6 | 86 |
 
-Status meanings. Sub-spend (vendor vs all other vendors in the vendor's main sub-spend area, same bootstrap): *supported* = interval above 0; *inconclusive* = positive estimate, interval includes 0; *unsupported* = no excess within the sub-spend area (estimate ≤ 0); *unchanged* = the sub-spend area holds the whole spend area, so the check repeats the original comparison and adds no evidence; *unavailable* = too few lines or POs for a comparison. Equal-PO weighting (point estimates): *persists*; *attenuated* = still positive but below one-third of the item-weighted excess; *reversed* = ≤ 0.
+Status meanings. Sub-spend (vendor vs all other vendors in the vendor's main sub-spend area, same bootstrap): *supported* = lower 95% bound > 0; *inconclusive, positive estimate* = estimate > 0, interval includes 0; *inconclusive, non-positive estimate* = estimate ≤ 0, interval includes 0; *evidence of negative excess* = upper 95% bound < 0; *unchanged* = the comparison population is identical to the spend area, so the check repeats the original comparison and adds no evidence; *unavailable* = too few lines or POs (vendor ≥ 30 lines and ≥ 10 POs, peers ≥ 100 lines and ≥ 40 POs). Equal-PO weighting (point estimates): *persists*; *attenuated* = still positive but below one-third of the item-weighted excess (a descriptive convention, not a statistical threshold); *non-positive* = ≤ 0. The point estimates are always shown next to the status.
 
 **Top 10 by the default ranking, plus two notable others** (excess horizon = vendor P90 − peer P90, days):
 
@@ -182,14 +182,14 @@ Status meanings. Sub-spend (vendor vs all other vendors in the vendor's main sub
 | Packaging | 0167 | 1,150 | +23.0 \[20.0, 24.7\] | slower; no detected spread increase | 2 / 8 / 28 | +11.9 \[8.5\], supported | +17.9, persists |
 | Packaging | 0162 | 881 | +28.7 \[19.1, 38.9\] | slower; wider spread | 3 / 15 / 20 | +16.8 \[10.4\], supported | +6.4, attenuated |
 | Trading & End Products | 0269 | 544 | +42.2 \[13.4, 54.3\] | slower; no detected spread increase | 4 / 5 / 10 | +42.2 \[13.4\], unchanged | +12.0, attenuated |
-| Packaging | 0125 | 2,303 | +9.1 \[6.2, 11.9\] | slower; no detected spread increase | 5 / 36 / 70 | −4.8 \[−6.9\], **unsupported** | +0.9, attenuated |
+| Packaging | 0125 | 2,303 | +9.1 \[6.2, 11.9\] | slower; no detected spread increase | 5 / 36 / 70 | −4.8 \[−6.9, −1.3\], **evidence of negative excess** | +0.9, attenuated |
 | Packaging | 0527 | 521 | +38.3 \[31.8, 40.5\] | slower; wider spread | 6 / 19 / 14 | +34.8 \[27.9\], supported | +18.2, persists |
 | Sales | 0056 | 113 | +145.8 \[105.2, 146.9\] | slower; no detected spread increase | 7 / 4 / 1 | +147.0 \[107.8\], supported | +131.6, persists |
 | Trading & End Products | 0673 | 336 | +40.5 \[24.4, 60.4\] | slower; no detected spread increase | 8 / 2 / 11 | +40.5 \[24.4\], unchanged | +33.9, persists |
 | Packaging | 0175 | 899 | +15.1 \[12.2, 18.5\] | slower; wider spread | 9 / 14 / 56 | +4.1 \[1.2\], supported | +8.0, persists |
 | Packaging | 0096 | 818 | +16.1 \[10.0, 28.3\] | slower; no detected spread increase | 10 / 47 / 53 | +25.1 \[20.1\], supported | +5.0, attenuated |
 | Additives | 0113 | 191 | +46.0 \[28.4, 55.3\] | slower; wider spread | 14 / 9 / 8 | +29.0 \[22.9\], supported | +50.6, persists |
-| Titanium Dioxides | 1085 | 76 | +18.1 \[5.9, 99.3\] | slower; no detected spread increase | 55 / 3 / 44 | −1.4 \[−32.1\], **unsupported** | +12.2, persists |
+| Titanium Dioxides | 1085 | 76 | +18.1 \[5.9, 99.3\] | slower; no detected spread increase | 55 / 3 / 44 | −1.4 \[−32.1, 82.4\], inconclusive, non-positive estimate | +12.2, persists |
 
 **How it was calculated.** `src/09_rankings.py`. Sub-spend intervals re-run the 1,000-resample document bootstrap on the sub-spend population. Equal-PO weighting uses `prstats.wq_inverse_cdf` on both vendor and peers.
 
@@ -197,7 +197,7 @@ Status meanings. Sub-spend (vendor vs all other vendors in the vendor's main sub
 
 - **Supported by both checks:** among the top 10, Packaging 0167, 0527, 0175 and Sales 0056 are supported within their sub-spend area and persist under equal-PO weighting (0175's sub-spend excess is small, +4.1 days).
 - **Not re-tested:** the three Trading & End Products leaders (0555, 0269, 0673) are *unchanged*. Their spend area has no finer sub-spend split, so their product mix could not be checked; their evidence rests on the spend-area comparison alone.
-- **Not reproduced within the sub-spend area:** Packaging 0125 (#5 by default) and Titanium Dioxides 1085 (#3 by value-days). Their excess may reflect the products they supply rather than the vendor; they remain on the list with that indicator.
+- **Negative within the sub-spend area:** Packaging 0125 (#5 by default) is faster than its sub-spend peers (−4.8 days, interval −6.9 to −1.3), so its spend-area excess may reflect the products it supplies rather than the vendor. **Inconclusive:** Titanium Dioxides 1085 (#3 by value-days) has a near-zero sub-spend estimate with a very wide interval (−32.1 to 82.4). Both remain on the list with their indicators.
 - **Sensitive to weighting:** Packaging 0162 (28.7 → 6.4 days), 0096 (16.1 → 5.0), 0125 (9.1 → 0.9) and Trading 0269 (42.2 → 12.0). A few POs carry much of their excess, which points to a PO-level question before a vendor-level one.
 
 **Alternative explanations and limitations.**
@@ -205,7 +205,7 @@ Status meanings. Sub-spend (vendor vs all other vendors in the vendor's main sub
 - Some intervals are bounded by the vendor's own maximum lead time, giving tight or asymmetric intervals (e.g. Sales 0056, upper bound 146.9 against an estimate of 145.8). Percentile bootstraps are unreliable near the sample extremes.
 - Sales 0056 rests on 20 POs, the minimum.
 - The sub-spend check uses only the vendor's main sub-spend area; a vendor spread across several sub-areas is checked on part of its lines.
-- "Unsupported" is assigned when the sub-spend point estimate is ≤ 0, even if its interval is wide (Titanium Dioxides 1085: \[−32.1, 82.4\]); it means "not reproduced", not "disproved".
+- An inconclusive status, whether the estimate is positive or not, means the sub-spend comparison is too imprecise to confirm or contradict the spend-area result.
 
 **What a procurement manager should request.** For each shortlisted vendor: the materials ordered, agreed lead times, and whether the long lines are make-to-order, imports or call-offs.
 
@@ -279,7 +279,7 @@ No sensitivity analysis changes the overall conclusions. Two change category-lev
 | Cancellation-adjusted vs raw first receipt (D7) | 440 lines in the follow-up cohort differ, median +1.2 days; negligible at category level |
 | Follow-up 60 / 90 / 120 days, by category (D5) | Packaging P90 31.1 / 31.3 / 31.8; Trading & End Products 64.8 / 65.9 / 68.1; Pigments & Colorants 54.6 / 54.8 / 54.7; **Titanium Dioxides 108.2 / 110.7 / 112.1**, with 59% / 22% / 7% of received lines beyond the window |
 | Equal-PO weighting (categories) | P90 changes ≥5 days in Marketing (+21.1), CAPEX (+12.0), Others (+7.7), Packaging (+6.7), Sales (+6.4); small elsewhere |
-| Equal-PO weighting (all 86 candidates) | Persists 73, attenuated 7, reversed 6 (see Finding 4) |
+| Equal-PO weighting (all 86 candidates) | Persists 73, attenuated 7, non-positive 6 (see Finding 4) |
 
 **Interpreting the follow-up windows.** Changing the window also changes which months enter the cohort: the 120-day cohort ends in September, the 60-day one in November. Differences between windows therefore mix censoring with calendar composition and cannot be attributed to censoring alone. For Titanium Dioxides, even a 120-day window leaves 7% of received lines beyond it, and items still unreceived are excluded. Its observed percentiles are therefore probably understated, but they are not guaranteed lower bounds on the true percentiles: deletions, ambiguous statuses and the calendar mix can move them in either direction.
 
@@ -312,6 +312,6 @@ See `docs/decision_log.md`: rolling-origin evaluation, hierarchical / partially 
 
 ### Decisions
 
-D22, D23, D25 and D27 approved; D24 and D26 approved with the changes applied in this revision. D28 (robustness status definitions) is proposed. Next: Power BI report, structure proposed in `docs/powerbi_data_model.md`.
+D22, D23, D25 and D27 approved; D24, D26 and D28 approved with the changes applied in this revision. Power BI report: `powerbi/`, data model in `docs/powerbi_data_model.md`, validation in `reports/powerbi_validation.md`.
 
 Reproduction: see `README.md`. All tables and figures referenced here are in `reports/`.

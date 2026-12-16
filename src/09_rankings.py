@@ -32,7 +32,7 @@ ROOT = Path(__file__).resolve().parents[1]
 TABLES = ROOT / "reports" / "tables"
 boot = importlib.import_module("07_vendor_bootstrap")
 TOP = 15
-DOC_ATTENUATION = 1 / 3          # D28: doc-weighted excess below 1/3 of item-weighted = attenuated
+DOC_ATTENUATION = 1 / 3          # D28: descriptive convention; below 1/3 of item-weighted = attenuated
 SUBSPEND_SEED_OFFSET = 1000      # seed = [SEED, 1000 + candidate index in (spend_area, vendor_id) order]
 
 
@@ -48,40 +48,45 @@ def rank_table(c):
     return c.sort_values("rank_horizon_x_items")
 
 
-def subspend_status(sample_ok, same_population, excess, lo):
-    """D28. Status of the within-main-sub-spend-area comparison.
+def subspend_status(sample_ok, same_population, excess, lo, hi):
+    """D28. Status of the within-main-sub-spend-area comparison (approved with changes).
 
-    unavailable  : sample rule not met in the sub-spend population (no estimate)
-    unchanged    : the sub-spend population equals the spend-area population,
-                   so the check repeats the original comparison (no new evidence)
-    unsupported  : sub-spend point estimate shows no excess (<= 0)
-    inconclusive : positive point estimate, but the 95% interval includes 0
-    supported    : 95% interval lies above 0
+    unavailable                         : sample rule not met in the sub-spend population
+    unchanged                           : sub-spend population equals the spend-area population,
+                                          so the check repeats the original comparison
+    supported                           : lower 95% bound > 0
+    evidence of negative excess         : upper 95% bound < 0
+    inconclusive, positive estimate     : point estimate > 0, interval includes 0
+    inconclusive, non-positive estimate : point estimate <= 0, interval includes 0
+    A status never removes a candidate; point estimates are always reported with it.
     """
     if not sample_ok:
         return "unavailable"
     if same_population:
         return "unchanged"
-    if excess <= 0:
-        return "unsupported"
-    if lo <= 0:
-        return "inconclusive"
-    return "supported"
+    if lo > 0:
+        return "supported"
+    if hi < 0:
+        return "evidence of negative excess"
+    if excess > 0:
+        return "inconclusive, positive estimate"
+    return "inconclusive, non-positive estimate"
 
 
 def docweight_status(excess_item, excess_doc):
     """D28. Weighting sensitivity of the excess P90 (point estimates, inverse-CDF on both).
 
     not comparable : item-weighted inverse-CDF excess <= 0 (flag rests on type-7 interpolation)
-    reversed       : equal-document excess <= 0
+    non-positive   : equal-document excess <= 0
     attenuated     : positive, but below DOC_ATTENUATION x item-weighted excess
     persists       : otherwise
+    The 1/3 threshold is a descriptive convention, not a statistically derived cut-off.
     This describes sensitivity to weighting, not a causal effect of order size.
     """
     if excess_item <= 0:
         return "not comparable"
     if excess_doc <= 0:
-        return "reversed"
+        return "non-positive"
     if excess_doc < DOC_ATTENUATION * excess_item:
         return "attenuated"
     return "persists"
@@ -135,8 +140,8 @@ def subspend(cand, lt):
             row["excess_horizon_sub_lo"], row["excess_horizon_sub_hi"] = boot.ci(res["v90"] - res["p90"])
         elif ok:   # identical population: the area-level interval applies unchanged
             row["excess_horizon_sub_lo"], row["excess_horizon_sub_hi"] = r.excess_horizon_lo, r.excess_horizon_hi
-        row["subspend_status"] = subspend_status(ok, row["same_population_as_area"],
-                                                 row["excess_horizon_sub"], row["excess_horizon_sub_lo"])
+        row["subspend_status"] = subspend_status(ok, row["same_population_as_area"], row["excess_horizon_sub"],
+                                                 row["excess_horizon_sub_lo"], row["excess_horizon_sub_hi"])
         rows.append(row)
     return pd.DataFrame(rows)
 

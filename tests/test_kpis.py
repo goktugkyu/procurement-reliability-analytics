@@ -125,22 +125,23 @@ def test_training_uses_asof_lead_times_only():
 rk = importlib.import_module("09_rankings")
 
 
-@pytest.mark.parametrize("ok,same,ex,lo,status", [
-    (False, False, 10.0, 5.0, "unavailable"),     # sample rule fails: no estimate
-    (True, True, 10.0, 5.0, "unchanged"),          # same population as the spend area
-    (True, False, -4.8, -7.0, "unsupported"),      # no excess within the sub-spend area
-    (True, False, 0.0, -2.0, "unsupported"),
-    (True, False, 4.1, -1.0, "inconclusive"),      # positive, interval includes 0
-    (True, False, 4.1, 1.2, "supported"),
+@pytest.mark.parametrize("ok,same,ex,lo,hi,status", [
+    (False, False, 10.0, np.nan, np.nan, "unavailable"),          # sample rule fails: no interval
+    (True, True, 10.0, 5.0, 20.0, "unchanged"),                    # same population as the spend area
+    (True, False, 4.1, 1.2, 7.5, "supported"),
+    (True, False, -4.8, -6.9, -1.3, "evidence of negative excess"),
+    (True, False, 4.1, -1.0, 9.0, "inconclusive, positive estimate"),
+    (True, False, -1.4, -32.1, 82.4, "inconclusive, non-positive estimate"),
+    (True, False, 0.0, -2.0, 2.0, "inconclusive, non-positive estimate"),
 ])
-def test_subspend_status(ok, same, ex, lo, status):
-    assert rk.subspend_status(ok, same, ex, lo) == status
+def test_subspend_status(ok, same, ex, lo, hi, status):
+    assert rk.subspend_status(ok, same, ex, lo, hi) == status
 
 
 @pytest.mark.parametrize("item,doc,status", [
     (28.7, 6.4, "attenuated"),
     (28.7, 12.0, "persists"),
-    (9.1, -0.5, "reversed"),
+    (9.1, -0.5, "non-positive"),
     (-1.0, 3.0, "not comparable"),
 ])
 def test_docweight_status(item, doc, status):
