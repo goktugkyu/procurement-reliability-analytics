@@ -68,6 +68,51 @@ Cosmetic notes, not blocking:
 
 These are easiest to tune by hand in Desktop; see C5.
 
+## B2. Re-check after the presentation polish (16 Dec 2026)
+
+You confirmed in Desktop that the four mismatch counts were zero, that page 1 responds to
+spend-area filtering, and that the ranking and holdout sensitivity selections work. Your saved
+project was then polished by editing the PBIR/TMDL files directly; the generator was not re-run.
+
+**Presentation-only model additions.** No measure, population, relationship or statistical
+method changed. Two calculated text columns were added:
+- `VendorCell[ProfileShort]` gives each profile a short label naming the flags detected
+  ("Slower", "Slower + wider spread", "Longer P90 only", "None" …). Same meaning: a flag not
+  listed was not detected, which does not show equality with peers.
+- `CohortFunnel[StepShort]` gives short step names, sorted by `StepOrder`.
+
+**Layout changes:**
+- Explicit column widths on all tables; horizontal scrolling removed from the supplier and
+  policy tables.
+- Rebalanced heights. The funnel now sits next to the charts and the spend-area table is
+  full width.
+- Shorter subtitles and card captions.
+- Percentile labels on the trade-off chart.
+- A highlighted key-finding box plus a two-row comparison table (category P90 vs vendor P95:
+  average horizon and both coverage denominators) on page 3. The box is labelled as a
+  historical finding.
+- The redundant "Showing" card was removed; the slicers show the selection.
+
+Re-tested in Desktop after the polish:
+
+| Check | Observed | Result |
+|---|---|---|
+| Open and refresh (including the new calculated columns) | no errors | pass |
+| Validation page mismatch counts | P50 / P90 / received rate / vendor-cell P90 = 0 / 0 / 0 / 0; 460 cells, 171,983 and 182,524 items, 417 cells, 86 candidates | pass |
+| Page 3 comparison table, primary selection | Category P90 28.5 d, 90.0% / 87.7%; vendor P95 27.4 d, 91.6% / 89.2%. Equals `holdout_policy_eval.csv` and the key-finding text | pass |
+| Page 3 comparison table, retro retained | 28.6 d, 90.1% / 87.7% vs 27.7 d, 91.6% / 89.3%. Equals the retro-retained file | pass |
+| Page 2 table and legend | short flag labels shown; no horizontal scroll | pass |
+| Default slicer settings | Common population, retro excluded (primary), default ranking, all other slicers "All"; the report opens on page 1 | pass |
+| Automated tests | `python -m pytest -q`: 81 passed | pass |
+
+**Screenshots.** The final screenshots in `reports/figures/powerbi/` were taken in Desktop
+with the side panes and ribbon collapsed, at 1429 × 791 px, the canvas size on this display.
+
+**Remaining cosmetic limits:**
+- Long tables (candidates, policies, spend areas) still scroll vertically.
+- The spend-area bar chart shows about three categories at a time.
+- Desktop shows "Sort / Filter" buttons on tables in edit view.
+
 ## C. Needs your manual confirmation
 
 These checks were not done for you, or depend on your machine or judgement:

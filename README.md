@@ -1,9 +1,73 @@
 # Procurement Reliability & Supply Chain Intelligence
 
-Order-to-receipt lead-time reliability analysis of a real purchase-to-pay event log
-(BPI Challenge 2019, a Dutch coatings and paints multinational, purchase orders from 2018).
+How reliable are supplier lead times, and how long a buffer should planners use? An
+analysis of a real purchase-to-pay event log (BPI Challenge 2019: a Dutch coatings and
+paints multinational, about 250,000 purchase-order lines from 2018), delivered as tested
+Python/SQL analysis and a validated Power BI report.
 
-**Status:** KPI analysis reviewed and approved with refinements (D22–D28). Results: [`reports/kpi_results.md`](reports/kpi_results.md). Power BI report built and validated against the Python results: [`powerbi/`](powerbi/), model in [`docs/powerbi_data_model.md`](docs/powerbi_data_model.md), validation in [`reports/powerbi_validation.md`](reports/powerbi_validation.md). Decisions: [`docs/decision_log.md`](docs/decision_log.md).
+![Procurement overview page of the Power BI report](reports/figures/powerbi/page1_overview.jpg)
+
+## Business problem
+
+Planners need to know how long an order takes from purchase order to recorded goods receipt,
+and how much that varies, to set lead-time buffers. Procurement teams need to know which
+suppliers need attention. Averages hide the risk, so this project looks at the **median**
+(typical wait), the **90th percentile** (a planning horizon that covers 9 in 10 orders) and
+the **spread** between them, per spend category and per vendor.
+
+## Approach
+
+- **One row per order line, explicit rules.** The raw event log is parsed and reduced to
+  order lines with a documented lead-time definition (PO creation to the first valid recorded
+  goods receipt), cohort rules and data-quality flags. 28 analytical decisions are recorded
+  with their evidence in [`docs/decision_log.md`](docs/decision_log.md).
+- **Two independent implementations.** The KPIs are computed in SQL (SQLite views) and in
+  Python (pandas). They agree to within 6×10⁻¹⁴ across all categories and vendor cells.
+- **Fair supplier comparison with uncertainty.** Each vendor is compared with the other vendors
+  in the same spend area (leave-one-out peers). A document-level bootstrap (1,000 resamples)
+  gives 95% intervals. Flags are treated as investigation candidates, not verdicts, and are
+  checked for robustness (sub-category mix, weighting by purchase order).
+- **Honest planning test.** Planning horizons are frozen on 1 July 2018 using only the data
+  available then, and evaluated on later orders. Coverage is reported with two denominators:
+  received orders only, and also counting unreceived orders past their horizon as misses.
+- **Validated dashboard.** The Power BI report recomputes the descriptive KPIs in DAX. A
+  hidden validation page checks them against the Python results; all mismatch counts are 0.
+
+## Principal findings
+
+All results are descriptive and historical; none are causal. Details:
+[`reports/kpi_results.md`](reports/kpi_results.md).
+
+- **Typical vs planning lead time.** Across 171,983 order lines, the median lead time is
+  10.1 days and the P90 is 33.1 days, so a buffer based on the typical wait would miss many
+  orders.
+- **Categories differ more in predictability than in speed.** Trading & End Products has a
+  7-day median but a 66-day P90; Titanium Dioxides is slow (65-day median) with a moderate spread.
+- **Slower suppliers are common; less predictable ones are rare.** Of 417 vendor × spend-area
+  cells with enough data, 184 have a median reliably above their peers, but only 16 have a
+  reliably wider spread. About 10 per flag would be expected by chance alone.
+- **86 supplier cells need a longer planning horizon than their peers.** How they are ranked
+  matters (volume-based vs value-based priority agree only partly), so the report offers four
+  ranking methods. Robustness checks qualify each candidate without removing any.
+- **Vendor-specific P95 horizons look promising, historically.** On the common test population,
+  vendor-specific P95 horizons covered 91.6% of received orders (89.2% counting unreceived
+  orders as misses) with a 27.4-day average horizon, vs 90.0% (87.7%) and 28.5 days for the
+  category P90. This is one decision date evaluated in hindsight, not a validated improvement.
+
+## Dashboard
+
+Power BI report (PBIP project in [`powerbi/`](powerbi/)), three pages plus a hidden validation page:
+
+| Page | What it answers | Screenshot |
+|---|---|---|
+| Procurement overview (dynamic) | Lead time, planning horizon and receipt rates by spend area, vendor and month; small samples are hidden | [page 1](reports/figures/powerbi/page1_overview.jpg) |
+| Supplier investigation | Which vendor cells are slower or less predictable than peers, ranked, with robustness status | [page 2](reports/figures/powerbi/page2_suppliers.jpg) |
+| Planning-policy evaluation | How well category and vendor-specific horizons would have covered later orders | [page 3](reports/figures/powerbi/page3_holdout.jpg) |
+
+Validation of the report against the Python/SQL results: [`reports/powerbi_validation.md`](reports/powerbi_validation.md).
+Data model: [`docs/powerbi_data_model.md`](docs/powerbi_data_model.md).
+
+**Tools:** Python (pandas, NumPy), SQL (SQLite), pytest, Power BI (DAX, Power Query, PBIP/TMDL/PBIR), Git.
 
 ## Data, licence and attribution
 
@@ -40,14 +104,15 @@ python src/08_holdout.py          # historical planning-policy evaluation (+ ret
 python src/09_rankings.py         # candidates, selectable rankings, robustness status for every candidate
 python src/10_figures.py          # exploratory figures -> reports/figures/
 python src/11_powerbi_export.py   # Power BI data -> data/powerbi/*.csv, with 48 validation checks
-python src/12_build_powerbi_project.py   # only to (re)create powerbi/; refuses to overwrite an existing project
+# Power BI: open the committed project in powerbi/ (see below). Step 12 is NOT part of a normal run:
+# python src/12_build_powerbi_project.py   # generated the initial, unpolished project; refuses to overwrite powerbi/
 python -m pytest -q tests         # unit + integration tests
 ```
 
 All analytical rules (dates, thresholds, cancellation matching, status precedence)
 are defined once in `src/prlib.py`.
 
-## Power BI report
+## Open the Power BI report
 
 Requires Power BI Desktop (free, Microsoft Store; tested with version 2.161).
 
@@ -59,16 +124,21 @@ Requires Power BI Desktop (free, Microsoft Store; tested with version 2.161).
    path of your `data\powerbi\` folder, **ending with a backslash** (for example
    `C:\Users\you\procurement-reliability-analytics\data\powerbi\`), click *OK*, then *Apply changes*.
    The backslash is required because file names such as `FactItem.csv` are appended to it.
-4. Click **Refresh** (or *Refresh now* on the yellow bar).
+4. Click **Refresh** (or *Refresh now* on the yellow bar). The same bar also appears as
+   "calculated columns need to be manually refreshed"; *Refresh now* handles both.
 5. Pages: *Procurement overview* (dynamic), *Supplier investigation*, *Planning-policy evaluation*
    (both precomputed) and a hidden *Validation* page, where all mismatch counts must be 0.
 
-The project is stored as text (PBIP: TMDL model, PBIR report). Exported data, `cache.abf` and
-`localSettings.json` are git-ignored. Saving in Desktop writes your local DataFolder path into
+The project is stored as text (PBIP: TMDL model, PBIR report). Exported data and Desktop's local
+`.pbi/` folders (including `cache.abf` and `localSettings.json`) are git-ignored. Saving in Desktop writes your local DataFolder path into
 `expressions.tmdl`: do not commit that line (restore it with `git checkout -- <file>` or reset the
 parameter to the placeholder before committing).
 
-`src/12_build_powerbi_project.py` generated the initial project. It refuses to write over an existing
+**Initial vs final version.** `src/12_build_powerbi_project.py` (step 12) generated the *initial*
+report: model, measures, pages and a first layout. That layout was then polished, checked in Power BI
+Desktop and committed. The committed project in `powerbi/` is the **final presentation version** and
+the source of truth; the generator does not reproduce it and is kept only as a record of how the
+project was created. It refuses to write over an existing
 project unless `--overwrite` is given, and even then refuses if any file was changed after generation
 (for example by saving in Desktop), unless `--discard-manual-edits` is added. Its `--data-folder`
 option sets the DataFolder value for local use.
@@ -95,7 +165,7 @@ SQL, tests and documentation, first in Claude Chat and later in Claude Code; Cha
 The author's role was to define the objectives, review the methodology, approve the
 analytical decisions and interpret the results. The author did not independently write
 or exhaustively verify every line of the implementation; correctness rests on the
-recorded decisions, the automated tests and the validation reports listed below. Decisions, with their evidence and
+recorded decisions, the automated tests and the validation reports. Decisions, with their evidence and
 approval status, are recorded in [`docs/decision_log.md`](docs/decision_log.md). Results
 are reproducible from the raw data with the steps above, the automated tests check the
 key rules and estimators, and the Power BI calculations are compared with the Python and

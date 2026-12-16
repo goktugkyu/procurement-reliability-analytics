@@ -158,6 +158,15 @@ caveats, for example that recorded value is a prioritisation weight, not spend o
    - the per-category P90 coverage table.
 4. **Validation** (hidden in reading view): mismatch counts and the DAX vs Python matrix.
 
+Page 3 also shows a highlighted historical finding, category P90 vs vendor-specific P95,
+with a two-row comparison table that follows the population and retro-rule slicers.
+
+Presentation-only calculated columns, used for display:
+- `VendorCell[ProfileShort]`: flags detected, as a short label for `Profile`.
+- `CohortFunnel[StepShort]`: short funnel step names.
+
+Neither changes any number.
+
 Deferred, as agreed: drill-through pages and custom visuals.
 
 ## 7. Files and Git
