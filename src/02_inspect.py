@@ -14,16 +14,16 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+import prlib as R
+
 ROOT = Path(__file__).resolve().parents[1]
 PROC = ROOT / "data" / "processed"
 REPORT = ROOT / "reports" / "phase1_inspection.md"
 
-PO_CREATE = "Create Purchase Order Item"
-GR = "Record Goods Receipt"
-CANCEL_GR = "Cancel Goods Receipt"
-DELETE = "Delete Purchase Order Item"
-VENDOR_INV = "Vendor creates invoice"
-FOLLOW_UP_DAYS = 90  # proposed minimum observation window (about the P99 lead time)
+# Activity names and the follow-up window come from prlib (single definition).
+PO_CREATE, GR, CANCEL_GR, DELETE = R.PO_CREATE, R.GR, R.CANCEL_GR, R.DELETE
+VENDOR_INV = R.VENDOR_INVOICE
+FOLLOW_UP_DAYS = R.PRIMARY_FOLLOW_UP  # minimum observation window (about the P99 lead time)
 
 out = []
 

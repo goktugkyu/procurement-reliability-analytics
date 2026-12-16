@@ -113,17 +113,19 @@ def run(pop, label):
     t["flag_horizon"] = t.excess_horizon_lo > 0
     t["flag_variability"] = t.excess_variability_lo > 0
     t["flag_faster"] = t.excess_median_hi < 0
+    # D24: labels describe detected flags only. The absence of a flag is not evidence of
+    # consistency or equality, so no label claims "consistent" or "no difference".
     t["profile"] = np.select(
         [t.flag_slow & t.flag_variability, t.flag_slow & ~t.flag_variability,
          ~t.flag_slow & t.flag_variability, t.flag_horizon],
-        ["slow and less predictable", "slow but consistent", "less predictable, not slower",
-         "longer horizon only"], default="no evidence of difference")
+        ["slower; wider spread", "slower; no detected increase in spread",
+         "wider spread; not detected slower", "longer horizon only"], default="no detected excess")
     t["variant"] = label
     return t
 
 
 def main(variant="primary"):
-    """variant: 'primary' or 'retro_retained' (run separately; ~5 min each)."""
+    """variant: 'primary' or 'retro_retained' (run separately; a few minutes each)."""
     f = pd.read_csv(ROOT / "data" / "processed" / "item_facts.csv.gz", low_memory=False)
     if variant == "primary":
         t = run(f[f.in_primary_leadtime_cohort], "primary")

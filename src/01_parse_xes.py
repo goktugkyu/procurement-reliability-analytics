@@ -11,6 +11,7 @@ traced back to the original data.
 Usage: python src/01_parse_xes.py
 """
 import gzip
+import hashlib
 import sys
 from pathlib import Path
 
@@ -22,6 +23,17 @@ RAW = ROOT / "data" / "raw" / "BPI_Challenge_2019.xes.gz"
 OUT = ROOT / "data" / "processed"
 
 TYPED = {"string", "date", "float", "int", "boolean"}
+# BPI Challenge 2019 v1 as published on 4TU (see data/README.md)
+EXPECTED_SHA256 = "43edc7abe7b53c75f53f91b6720ba20878de8a3216b5202ae22a0442b92e9c9a"
+
+
+def verify_raw(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    if h.hexdigest() != EXPECTED_SHA256:
+        sys.exit(f"{path}: SHA-256 {h.hexdigest()} does not match the expected {EXPECTED_SHA256}")
 
 
 def attr_value(el):
@@ -37,6 +49,7 @@ def attr_value(el):
 
 
 def main():
+    verify_raw(RAW)
     OUT.mkdir(parents=True, exist_ok=True)
     cases, events = [], []
     with gzip.open(RAW, "rb") as fh:

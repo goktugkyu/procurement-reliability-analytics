@@ -13,7 +13,9 @@ Horizons : P50/P75/P90/P95 per spend area (>= 30 items and >= 20 documents);
            same rule in training, otherwise the category horizon.
 Test     : Standard POs created after the decision date, evaluated with the
            final (log-end) state. Retroactive candidates (full-log flag, an
-           ex-post classification) are excluded and counted.
+           ex-post classification a planner could not have made) are excluded
+           and counted; a sensitivity run keeps them
+           (holdout_policy_eval_retro_retained.csv).
 Outcomes per item and horizon H (days):
    within            valid receipt, lead time <= H
    beyond            valid receipt, lead time > H
@@ -29,8 +31,9 @@ Deviations (received items with known lead time L, common population):
    early = max(0, H - L), late = max(0, L - H); unresolved open items get a
    late-deviation LOWER BOUND = follow-up - H, reported separately.
 
-Output: reports/tables/holdout_horizons.csv, holdout_policy_eval.csv,
-        holdout_category_p90.csv, holdout_retro_rule_comparison.csv
+Output: reports/tables/holdout_horizons.csv, holdout_vendor_horizons.csv,
+        holdout_policy_eval.csv, holdout_policy_eval_retro_retained.csv,
+        holdout_category_p90.csv, holdout_retro_rule_comparison.csv, holdout_meta.csv
 
 Usage: python src/08_holdout.py
 """
@@ -89,6 +92,29 @@ def evaluate(test, hcol, label, common):
     }
 
 
+def assign_horizons(test, cat_h, ven_h):
+    """Attach frozen category and vendor-else-category horizons; keep items with a category horizon."""
+    test = test[test.spend_area.isin(cat_h.index)]
+    for qn in QS:
+        test = test.assign(**{f"cat_{qn}": test.spend_area.map(cat_h[qn])})
+        vmap = ven_h[qn]
+        key = list(zip(test.spend_area, test.vendor_id))
+        vh = pd.Series([vmap.get(k, np.nan) for k in key], index=test.index)
+        test = test.assign(**{f"ven_{qn}": vh.fillna(test[f"cat_{qn}"])})
+    test = test.assign(vendor_horizon_used=[k in ven_h.index for k in zip(test.spend_area, test.vendor_id)])
+    hmax = test[[c for c in test.columns if c.startswith(("cat_P", "ven_P"))]].max(axis=1)
+    return test, test[test.followup_days >= hmax]
+
+
+def policy_table(test, common):
+    rows = []
+    for pop, df in [(False, test), (True, common)]:
+        for qn in QS:
+            rows.append(evaluate(df, f"cat_{qn}", f"category {qn}", pop))
+            rows.append(evaluate(df, f"ven_{qn}", f"vendor-else-category {qn}", pop))
+    return pd.DataFrame(rows)
+
+
 def main():
     f = pd.read_csv(ROOT / "data" / "processed" / "item_facts.csv.gz", low_memory=False)
     train = f[f.in_train_cohort]
@@ -97,29 +123,19 @@ def main():
     cat_h.reset_index().to_csv(TABLES / "holdout_horizons.csv", index=False)
     ven_h.reset_index().to_csv(TABLES / "holdout_vendor_horizons.csv", index=False)
 
+    # Primary: retroactive test candidates excluded. NOTE: this flag uses the full log
+    # (vendor invoice dates known only after the PO), i.e. ex-post information that a
+    # planner would not have had. The sensitivity below keeps those items (D26).
     test_all = f[f.is_test_candidate]
     n_retro = int(test_all.retro_candidate.sum())
-    test = test_all[~test_all.retro_candidate]
-    test = test[test.spend_area.isin(cat_h.index)]
+    test, common = assign_horizons(test_all[~test_all.retro_candidate], cat_h, ven_h)
     n_nohorizon = int((~test_all.retro_candidate).sum() - len(test))
-    for qn in QS:
-        test = test.assign(**{f"cat_{qn}": test.spend_area.map(cat_h[qn])})
-        vmap = ven_h[qn]
-        key = list(zip(test.spend_area, test.vendor_id))
-        vh = pd.Series([vmap.get(k, np.nan) for k in key], index=test.index)
-        test = test.assign(**{f"ven_{qn}": vh.fillna(test[f"cat_{qn}"])})
-    test["vendor_horizon_used"] = [k in vmap.index for k in zip(test.spend_area, test.vendor_id)]
-
-    hmax = test[[c for c in test.columns if c.startswith(("cat_P", "ven_P"))]].max(axis=1)
-    common = test[test.followup_days >= hmax]
-
-    rows = []
-    for pop, df in [(False, test), (True, common)]:
-        for qn in QS:
-            rows.append(evaluate(df, f"cat_{qn}", f"category {qn}", pop))
-            rows.append(evaluate(df, f"ven_{qn}", f"vendor-else-category {qn}", pop))
-    ev = pd.DataFrame(rows)
+    ev = policy_table(test, common)
     ev.to_csv(TABLES / "holdout_policy_eval.csv", index=False)
+
+    test_r, common_r = assign_horizons(test_all, cat_h, ven_h)
+    ev_r = policy_table(test_r, common_r)
+    ev_r.to_csv(TABLES / "holdout_policy_eval_retro_retained.csv", index=False)
 
     # per category, P90, all evaluable
     cat_rows = []
@@ -129,7 +145,7 @@ def main():
         cat_rows.append(r)
     pd.DataFrame(cat_rows).to_csv(TABLES / "holdout_category_p90.csv", index=False)
 
-    # D19: training P90 under three retroactive-exclusion rules
+    # D19: training P90 under four retroactive-exclusion rules
     base = f[f.is_train_candidate & (f.asof_receipt_status == "received")]
     rules = {"no retro exclusion": base,
              "conservative point-in-time (primary)": base[~base.asof_retro_candidate],
@@ -146,6 +162,7 @@ def main():
         "test_no_category_horizon": n_nohorizon, "test_evaluated": len(test),
         "test_items_with_vendor_horizon": int(test.vendor_horizon_used.sum()),
         "common_population": len(common), "common_share_of_test": len(common) / len(test),
+        "retro_retained_test_evaluated": len(test_r), "retro_retained_common_population": len(common_r),
         "train_received_after_decision": int((f.is_train_candidate & (f.asof_receipt_status != "received")
                                               & (f.receipt_status == "received")).sum()),
     })

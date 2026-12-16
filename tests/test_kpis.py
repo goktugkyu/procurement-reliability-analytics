@@ -119,3 +119,38 @@ def test_training_uses_asof_lead_times_only():
     f = pd.read_csv(p, low_memory=False, usecols=["in_train_cohort", "asof_first_valid_receipt_ts"])
     t = f[f.in_train_cohort]
     assert (pd.to_datetime(t.asof_first_valid_receipt_ts, utc=True) <= R.DECISION_DATE).all()
+
+
+# ---------- robustness statuses and ranking order (D25, D28) ----------------
+rk = importlib.import_module("09_rankings")
+
+
+@pytest.mark.parametrize("ok,same,ex,lo,status", [
+    (False, False, 10.0, 5.0, "unavailable"),     # sample rule fails: no estimate
+    (True, True, 10.0, 5.0, "unchanged"),          # same population as the spend area
+    (True, False, -4.8, -7.0, "unsupported"),      # no excess within the sub-spend area
+    (True, False, 0.0, -2.0, "unsupported"),
+    (True, False, 4.1, -1.0, "inconclusive"),      # positive, interval includes 0
+    (True, False, 4.1, 1.2, "supported"),
+])
+def test_subspend_status(ok, same, ex, lo, status):
+    assert rk.subspend_status(ok, same, ex, lo) == status
+
+
+@pytest.mark.parametrize("item,doc,status", [
+    (28.7, 6.4, "attenuated"),
+    (28.7, 12.0, "persists"),
+    (9.1, -0.5, "reversed"),
+    (-1.0, 3.0, "not comparable"),
+])
+def test_docweight_status(item, doc, status):
+    assert rk.docweight_status(item, doc) == status
+
+
+def test_rank_table_default_order_is_horizon_x_items():
+    c = pd.DataFrame({"excess_horizon": [10.0, 50.0, 5.0], "items": [500, 30, 100],
+                      "recorded_value_eur": [1e3, 1e3, 1e7], "excess_variability": [0.0, 1.0, 2.0]})
+    r = rk.rank_table(c)
+    assert list(r.rank_horizon_x_items) == [1, 2, 3]                 # sorted by the default
+    assert list(r.index) == [0, 1, 2]                                # 5000 > 1500 > 500
+    assert r.loc[2, "rank_value_days"] == 1                          # economic alternative differs
