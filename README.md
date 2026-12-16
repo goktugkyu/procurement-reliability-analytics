@@ -159,15 +159,9 @@ powerbi/           Power BI project (PBIP: TMDL semantic model + PBIR report, no
 ## AI-assisted development
 
 This project was developed with AI assistance. Claude (Anthropic) helped draft code,
-SQL, tests and documentation, first in Claude Chat and later in Claude Code; ChatGPT
-(OpenAI) was used for independent review of the methodology, code and results.
+SQL, tests and documentation with Claude Code; ChatGPT was used for independent review of the methodology, code and results.
 
-The author's role was to define the objectives, review the methodology, approve the
-analytical decisions and interpret the results. The author did not independently write
-or exhaustively verify every line of the implementation; correctness rests on the
-recorded decisions, the automated tests and the validation reports. Decisions, with their evidence and
-approval status, are recorded in [`docs/decision_log.md`](docs/decision_log.md). Results
-are reproducible from the raw data with the steps above, the automated tests check the
+Results are reproducible from the raw data with the steps above, the automated tests check the
 key rules and estimators, and the Power BI calculations are compared with the Python and
 SQL results in [`reports/powerbi_validation.md`](reports/powerbi_validation.md). The commit history was migrated from the original
 workspace and does not reflect the original development timeline.
