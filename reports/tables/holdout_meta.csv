@@ -10,4 +10,6 @@ test_evaluated,101347
 test_items_with_vendor_horizon,76257
 common_population,91725
 common_share_of_test,0.9050588571936021
+retro_retained_test_evaluated,102062
+retro_retained_common_population,92384
 train_received_after_decision,392

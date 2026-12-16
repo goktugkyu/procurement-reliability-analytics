@@ -1,13 +1,18 @@
 ,value
 cells primary rule,419.0
-cells benchmark ok,417.0
+cells benchmark ok (headline population),417.0
 flag_horizon,86.0
 flag_variability,16.0
 flag_slow,184.0
-flag_faster,130.0
-expected false flags per type if no real differences (2.5% one-sided),10.5
+flag_faster,129.0
+"illustrative global-null count per one-sided flag (2.5% x cells, nominal calibration)",10.4
 candidates (benchmark ok + horizon flag),86.0
-retro retained: horizon flags,88.0
-horizon flag agrees primary vs retro retained,0.985781990521327
+retro retained: cells primary rule,422.0
+retro retained: matched cells,419.0
+retro retained: horizon flag agrees among matched cells,416.0
+retro retained: horizon flag agreement share among matched cells,0.9928400954653938
+retro retained: cells eligible only in primary,0.0
+retro retained: cells eligible only with retro retained,3.0
+retro retained: horizon flags (benchmark ok),88.0
 cells >= 10 docs (sensitivity),460.0
-horizon flags >= 10 docs,98.0
+horizon flags >= 10 docs (benchmark ok),98.0
