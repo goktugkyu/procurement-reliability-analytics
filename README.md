@@ -3,7 +3,7 @@
 Order-to-receipt lead-time reliability analysis of a real purchase-to-pay event log
 (BPI Challenge 2019, a Dutch coatings and paints multinational, purchase orders from 2018).
 
-**Status:** Phase 2 KPI analysis reviewed and approved with refinements (D22–D28). Results: [`reports/kpi_results.md`](reports/kpi_results.md). Next: Power BI report (proposed model in [`docs/powerbi_data_model.md`](docs/powerbi_data_model.md)). Decisions: [`docs/decision_log.md`](docs/decision_log.md).
+**Status:** KPI analysis reviewed and approved with refinements (D22–D28). Results: [`reports/kpi_results.md`](reports/kpi_results.md). Power BI report built and validated against the Python results: [`powerbi/`](powerbi/), model in [`docs/powerbi_data_model.md`](docs/powerbi_data_model.md), validation in [`reports/powerbi_validation.md`](reports/powerbi_validation.md). Decisions: [`docs/decision_log.md`](docs/decision_log.md).
 
 ## Data, licence and attribution
 
@@ -39,11 +39,39 @@ python src/07_vendor_bootstrap.py retro_retained   # ~4 min (D8 sensitivity)
 python src/08_holdout.py          # historical planning-policy evaluation (+ retro-retained sensitivity)
 python src/09_rankings.py         # candidates, selectable rankings, robustness status for every candidate
 python src/10_figures.py          # exploratory figures -> reports/figures/
+python src/11_powerbi_export.py   # Power BI data -> data/powerbi/*.csv, with 48 validation checks
+python src/12_build_powerbi_project.py   # only to (re)create powerbi/; refuses to overwrite an existing project
 python -m pytest -q tests         # unit + integration tests
 ```
 
 All analytical rules (dates, thresholds, cancellation matching, status precedence)
 are defined once in `src/prlib.py`.
+
+## Power BI report
+
+Requires Power BI Desktop (free, Microsoft Store; tested with version 2.161).
+
+1. Run the steps above up to `src/11_powerbi_export.py`. This writes the report data to `data/powerbi/`.
+2. Open `powerbi/ProcurementReliability.pbip` in Power BI Desktop.
+3. Point the report at your data. The committed project contains the placeholder
+   `C:\path\to\procurement-reliability-analytics\data\powerbi\`, so the first refresh fails
+   until you set it: *Home → Transform data (arrow) → Edit parameters*, set **DataFolder** to the full
+   path of your `data\powerbi\` folder, **ending with a backslash** (for example
+   `C:\Users\you\procurement-reliability-analytics\data\powerbi\`), click *OK*, then *Apply changes*.
+   The backslash is required because file names such as `FactItem.csv` are appended to it.
+4. Click **Refresh** (or *Refresh now* on the yellow bar).
+5. Pages: *Procurement overview* (dynamic), *Supplier investigation*, *Planning-policy evaluation*
+   (both precomputed) and a hidden *Validation* page, where all mismatch counts must be 0.
+
+The project is stored as text (PBIP: TMDL model, PBIR report). Exported data, `cache.abf` and
+`localSettings.json` are git-ignored. Saving in Desktop writes your local DataFolder path into
+`expressions.tmdl`: do not commit that line (restore it with `git checkout -- <file>` or reset the
+parameter to the placeholder before committing).
+
+`src/12_build_powerbi_project.py` generated the initial project. It refuses to write over an existing
+project unless `--overwrite` is given, and even then refuses if any file was changed after generation
+(for example by saving in Desktop), unless `--discard-manual-edits` is added. Its `--data-folder`
+option sets the DataFolder value for local use.
 
 ## Layout
 
@@ -54,7 +82,8 @@ src/               numbered, re-runnable scripts; prlib.py (rules), prstats.py (
 sql/               SQLite KPI views
 tests/             unit and integration tests (integration tests skip without processed data)
 reports/           generated reports, KPI tables (tables/) and exploratory figures (figures/)
-docs/              analytical decision log (D1-D28), Power BI data-model proposal
+docs/              analytical decision log (D1-D28), Power BI data model
+powerbi/           Power BI project (PBIP: TMDL semantic model + PBIR report, no data)
 ```
 
 ## AI-assisted development
@@ -63,9 +92,12 @@ This project was developed with AI assistance. Claude (Anthropic) helped draft c
 SQL, tests and documentation, first in Claude Chat and later in Claude Code; ChatGPT
 (OpenAI) was used for independent review of the methodology, code and results.
 
-The author defined the objectives, made and approved every analytical decision, and
-reviewed all outputs before they were committed. Decisions, with their evidence and
+The author's role was to define the objectives, review the methodology, approve the
+analytical decisions and interpret the results. The author did not independently write
+or exhaustively verify every line of the implementation; correctness rests on the
+recorded decisions, the automated tests and the validation reports listed below. Decisions, with their evidence and
 approval status, are recorded in [`docs/decision_log.md`](docs/decision_log.md). Results
-are reproducible from the raw data with the steps above, and the automated tests check
-the key rules and estimators. The commit history was migrated from the original
+are reproducible from the raw data with the steps above, the automated tests check the
+key rules and estimators, and the Power BI calculations are compared with the Python and
+SQL results in [`reports/powerbi_validation.md`](reports/powerbi_validation.md). The commit history was migrated from the original
 workspace and does not reflect the original development timeline.

@@ -1,233 +1,183 @@
-# Power BI report: proposed data model (for review, not built)
+# Power BI report: data model (as built)
 
-Status: **proposal**. Nothing in Power BI is built yet. After review, the export
-script (`src/11_powerbi_export.py`) and the report are built in that order.
+Status: **built** (decisions D28 and the Power BI review, approved with refinements).
+- `src/11_powerbi_export.py` writes the data and checks it.
+- `src/12_build_powerbi_project.py` generates the Power BI project in `powerbi/`.
+- Validation evidence is in `reports/powerbi_validation.md`.
 
 ## 1. Design principles
 
 1. **Two kinds of numbers, kept apart.**
-   - *Descriptive measures* (counts, rates, percentiles of lead time) are computed
-     **dynamically in DAX** from the item table, so they respond to every slicer.
-   - *Statistical results* (bootstrap intervals, flags, rankings, robustness status,
-     holdout coverage) are **precomputed in Python** and loaded as finished rows.
-     DAX only filters and displays them; it never re-aggregates them (an average of
-     excess horizons across cells, or a P90 of P90s, has no meaning).
-   Every visual title or tooltip says which kind it shows.
-2. **Star schema.** Facts at one stated grain; shared dimensions (spend area, vendor,
-   date). All relationships are many-to-one, **single direction**, from fact to
-   dimension. No bidirectional filters, no many-to-many.
-3. **One percentile convention.** DAX `PERCENTILE.INC` = linear interpolation (type 7)
-   = pandas default = the SQL views. Equal-document-weighted percentiles (inverse-CDF,
-   D27) cannot be reproduced reliably in DAX and are shown only as precomputed values.
-4. **Reproducible inputs.** Power BI reads only CSVs written by
-   `src/11_powerbi_export.py`, from one folder set by a Power Query parameter
-   `DataFolder`. No manual edits in Power Query beyond type setting.
-5. **Small-sample guard.** Dynamic percentiles return BLANK when the current filter
-   leaves fewer than 30 items or 20 purchase documents (the D12 rule), so slicing to
-   a vendor-month never shows an unstable P90 as a fact.
+   - *Dynamic descriptive measures* (counts, rates, lead-time percentiles) are computed
+     in DAX from `FactItem`. They respond to the slicers on page 1.
+   - *Precomputed statistical results* are computed in Python and loaded as finished
+     rows: bootstrap intervals, flags, global ranks, robustness statuses, holdout coverage.
+     DAX only selects and displays them and never re-aggregates them. An average of
+     intervals or a P90 of P90s has no meaning.
+   - Every page header states which kind it shows.
+2. **Star schema.** All relationships are many-to-one and single-direction: the
+   dimension filters the fact. There are no bidirectional relationships and no
+   many-to-many.
+3. **One percentile convention.** DAX `PERCENTILE.INC` gives the same type 7 result as
+   pandas and the SQL views. Equal-document-weighted values (inverse-CDF, D27) are
+   precomputed only.
+4. **Reproducible inputs.**
+   - Power Query reads only the CSVs from `src/11_powerbi_export.py`, from one folder
+     set by the text parameter `DataFolder`.
+   - The only transformations are header promotion and typing, with `en-US` number
+     parsing.
+5. **Guards instead of misleading numbers.** The rules below return BLANK (or a
+   message) instead of a value:
+
+| Guard | Rule | Applies to |
+|---|---|---|
+| `Sample adequate` | ≥ 30 lead-time items and ≥ 20 POs in the current filter (D12) | all dynamic percentiles and the planning spread |
+| `One cell in context` | `HASONEVALUE ( VendorCell[CellKey] )` | every cell-level statistic and the selected rank |
+| `COUNTROWS ( HoldoutPolicy ) = 1` | exactly one population × retro rule × policy × percentile row | every holdout value |
+| `COUNTROWS ( HoldoutCategoryP90 ) = 1` | exactly one spend-area row | every per-category holdout value |
 
 ## 2. Tables
 
-Large exports go to `data/powerbi/` (git-ignored). Small precomputed tables are also
-in `reports/tables/`, so the committed results stay the single source.
+Exports go to `data/powerbi/`, which is git-ignored and rebuilt by step 11. The project
+holds only definitions (TMDL, PBIR).
 
-| Table | Kind | Grain (one row per …) | Rows (approx.) | Source |
-|---|---|---|---|---|
-| `FactItem` | fact, dynamic | Standard purchase-order item | 220,186 | `item_facts.csv.gz` (Standard items, selected columns) |
-| `DimSpendArea` | dimension | spend area | 20 | derived |
-| `DimVendor` | dimension | vendor | ~1,900 | derived |
-| `DimDate` | dimension (date table) | calendar day | ~500 | generated in the export |
-| `VendorCell` | fact, precomputed | vendor × spend-area cell in the bootstrap (≥30 items, ≥10 POs) | 460 | `vendor_bootstrap.csv` + `candidates_ranked.csv` |
-| `HoldoutPolicy` | fact, precomputed | population × test-retro rule × policy × percentile | 32 | `holdout_policy_eval*.csv` |
-| `HoldoutCategory` | fact, precomputed | spend area (category P90 policy, all evaluable) | 15 | `holdout_category_p90.csv` |
-| `HoldoutHorizon` | fact, precomputed | spend area × percentile (frozen training horizon) | 60 | `holdout_horizons.csv` (unpivoted) |
-| `CohortFunnel` | precomputed | funnel step | 6 | fact-table validation |
-| `RankingMethod` | disconnected helper | ranking criterion | 4 | static |
-| `Ref_CategoryKPI` | hidden, validation only | spend area | 19 | `category_kpis.csv` |
+| Table | Kind | Grain (one row per …) | Rows |
+|---|---|---|---|
+| `FactItem` | fact, dynamic | Standard PO item | 220,186 |
+| `DimSpendArea` | dimension | spend area | 19 |
+| `DimVendor` | dimension | vendor (Standard items) | 1,376 |
+| `DimDate` | date table | calendar day of PO creation | 382 |
+| `VendorCell` | precomputed | vendor × spend-area cell in the bootstrap | 460 |
+| `HoldoutPolicy` | precomputed | population × test-retro rule × policy family × percentile | 32 |
+| `HoldoutCategoryP90` | precomputed | spend area (category P90 policy, all evaluable, retro excluded) | 15 |
+| `HoldoutHorizon` | precomputed | spend area × percentile (frozen training horizon) | 60 |
+| `CohortFunnel` | precomputed, fixed | funnel step (full dataset) | 6 |
+| `RankingMethod` | disconnected helper | ranking criterion | 4 |
+| `RefCategoryKPI` | hidden, validation | spend area (Python `category_kpis.csv`) | 19 |
+| `_Measures` | measures only | — | 0 |
 
-### `FactItem` columns
-
-| Column | Type | Meaning |
-|---|---|---|
-| `ItemKey` | text | `case_id`, unique |
-| `PODocument` | text | purchase document (for distinct counts) |
-| `VendorID`, `SpendArea`, `SubSpendArea` | text | keys / attributes |
-| `POCreatedDate` | date | PO creation date (UTC date), key to `DimDate` |
-| `LeadTimeDays` | decimal | PO creation → first valid recorded receipt; BLANK unless received |
-| `ReceiptStatus` | text | received / deleted_no_receipt / open_no_receipt / cancel_without_receipt / receipt_cancelled |
-| `InFollowUpCohort` | boolean | Standard and ≥ 90 days potential follow-up (D5) |
-| `InLeadTimeCohort` | boolean | follow-up cohort, received, not retroactive candidate (primary) |
-| `IsComparable` | boolean | spend area classified (D13) |
-| `RetroCandidate` | boolean | D8 heuristic |
-| `MultiDayReceiptPosting` | boolean | valid receipt postings spanning > 24 h (D9); a recording pattern, not proof of partial delivery |
-| `PriceChangeBeforeReceipt`, `QtyChangeBeforeReceipt` | boolean | at least one change event before the first valid receipt (D10) |
-| `RecordedValueEUR` | decimal | value at PO creation (D11), a prioritisation weight, not spend |
-
-### `VendorCell` columns (precomputed)
-
-Keys `CellKey` (= spend area | vendor), `SpendArea`, `VendorID`; sample sizes (items,
-documents, peer items/documents/vendors, vendor share); point estimates (vendor and peer
-P50/P90/spread, excess median/horizon/spread) with 95% interval bounds; flags (`FlagSlow`,
-`FlagFaster`, `FlagHorizon`, `FlagSpread`); `Profile`; `QualifiesPrimary`, `BenchmarkOK`,
-`IsCandidate`; for candidates only: the four scores and ranks, sub-spend result and
-`SubSpendStatus`, item/doc-weighted excess and `DocWeightStatus`.
+The export checks grains and keys, nulls, foreign keys, population counts and the
+re-derived category percentiles. Those checks are logged in
+`reports/tables/powerbi_export_checks.csv`.
 
 ## 3. Relationships
 
+All single-direction, dimension to fact (one side filters the many side):
+
 ```
-DimDate[Date]          1 ──< * FactItem[POCreatedDate]
-DimSpendArea[SpendArea] 1 ──< * FactItem[SpendArea]
-DimVendor[VendorID]     1 ──< * FactItem[VendorID]
-DimSpendArea[SpendArea] 1 ──< * VendorCell[SpendArea]
-DimVendor[VendorID]     1 ──< * VendorCell[VendorID]
-DimSpendArea[SpendArea] 1 ──< * HoldoutCategory[SpendArea]
-DimSpendArea[SpendArea] 1 ──< * HoldoutHorizon[SpendArea]
-HoldoutPolicy, CohortFunnel, RankingMethod, Ref_CategoryKPI: no relationships
+DimSpendArea[SpendArea] 1 ──> * FactItem, VendorCell, HoldoutCategoryP90, HoldoutHorizon, RefCategoryKPI
+DimVendor[VendorID]     1 ──> * FactItem, VendorCell
+DimDate[Date]           1 ──> * FactItem[POCreatedDate]
+HoldoutPolicy, CohortFunnel, RankingMethod: no relationships
 ```
 
-All single direction (dimension filters fact). `DimDate` is marked as the date table.
-There is deliberately **no** relationship between `VendorCell` and `DimDate`: the
-statistical results describe the fixed analysis period and must not appear to change
-with a date slicer.
+- `RefCategoryKPI` is related to `DimSpendArea`, so the validation matrix filters the
+  Python reference by the same spend-area row as the DAX measures.
+- There is deliberately **no** date relationship for `VendorCell` or the holdout
+  tables: those results describe the fixed analysis period.
 
 ## 4. Slicer behaviour
 
-| Slicer (from) | FactItem (dynamic) | VendorCell | HoldoutCategory / Horizon | HoldoutPolicy |
+| Slicer | Page | FactItem (dynamic) | VendorCell | Holdout tables |
 |---|---|---|---|---|
-| Spend area (`DimSpendArea`) | filters | filters | filters | no effect (portfolio-level result) |
-| Vendor (`DimVendor`) | filters | filters | no effect | no effect |
-| PO month (`DimDate`) | filters | **no effect, by design** | no effect | no effect |
-| Ranking method (`RankingMethod`) | no effect | changes rank measure | no effect | no effect |
-| Population / test-retro rule (`HoldoutPolicy` columns) | — | — | — | filters (single-select, default: common, retro excluded) |
+| Spend area | 1, 2 | filters | filters | `HoldoutCategoryP90` would filter, but there is no slicer on page 3 |
+| Sub-spend area (`FactItem[SubSpendArea]`) | **1 only** | filters within the selected spend areas | no effect | no effect |
+| Vendor | 1 | filters | — | — |
+| PO month | 1 | filters | no effect, by design | no effect |
+| Ranking method (single-select) | 2 | — | chooses which precomputed global rank is shown and sorted | — |
+| Population, retro rule (single-select) | 3 | — | — | filter `HoldoutPolicy` only |
 
-Each page shows only slicers that act on its visuals; page 2 and 3 have no date
-slicer. Single-select slicers are used where a multi-selection would mix
-incompatible rows (holdout population, ranking method).
+- **Sub-spend and spend area.** Sub-spend values belong to one spend area, so the two
+  slicers act as an AND. Selecting a spend area narrows which sub-spend selections
+  return data.
+- **Single-select slicers default to the primary analysis** (common population, retro
+  excluded) through their sort-order columns.
+- **Fixed and precomputed content is labelled.**
+  - The cohort funnel says "fixed, full dataset" and "not filtered by any slicer".
+  - Pages 2 and 3 carry a "Precomputed …" line in the header.
+  - The rank column is titled "Global rank": it is the rank among the 86 candidates,
+    and filtering by spend area hides rows but never re-ranks them.
+- **Two holdout populations, kept separate.**
+  - The holdout policy comparison uses the selected population (common population by
+    default).
+  - The per-category table is the broader "category P90 policy, all evaluable test
+    lines" result. Its subtitle says it is not affected by the slicers.
 
-## 5. Measures
+## 5. Measures (68, in `_Measures`, grouped in display folders)
 
-### 5a. Dynamic descriptive measures (DAX, on `FactItem`)
-
-| Measure | Definition | Denominator |
+| Folder | Examples | Notes |
 |---|---|---|
-| `Follow-up items` | count, `InFollowUpCohort` | — |
-| `Lead-time items` | count, `InLeadTimeCohort` | — |
-| `Lead-time POs` | distinct `PODocument`, `InLeadTimeCohort` | — |
-| `Lead time P50 / P75 / P90 / P95` | `PERCENTILE.INC(LeadTimeDays, p)` over `InLeadTimeCohort`, guarded | lead-time cohort |
-| `Planning spread` | P90 − P50 | lead-time cohort |
-| `Received rate`, `Deleted rate`, `Open rate`, `Cancel-without-receipt rate`, `Receipt-cancelled rate` | status count ÷ follow-up items | **follow-up cohort** (includes non-received) |
-| `Retroactive candidate rate` | retro count ÷ follow-up items | follow-up cohort |
-| `Multi-day receipt posting rate` | ÷ lead-time items | lead-time cohort |
-| `Price / qty change before receipt rate` | ÷ lead-time items | lead-time cohort |
-| `Recorded value (EUR)` | sum over lead-time cohort | — (labelled "recorded value, not spend") |
+| 1 Descriptive (dynamic) | `Lead-time items`, `Lead time P50/P75/P90/P95 (days)`, `Planning spread (days)`, `Received rate`, `Deleted (no receipt) rate`, `Retroactive candidate rate`, `Multi-day receipt posting rate`, `Recorded value (EUR)`, `Sample note` | denominators unchanged: status and retro rates ÷ follow-up cohort; percentiles and posting/change rates over the lead-time cohort |
+| 2 Supplier statistics (precomputed) | `Benchmark-adequate cells` (417), `Cells flagged slower/faster/longer horizon/wider spread`, `Illustrative global-null count`, `Excess horizon (days)`, `Excess horizon 95% CI`, `Sub-spend excess horizon (days)`, `Equal-PO excess horizon (days)`, `Global rank (selected method)` | counts of cells are valid aggregates; cell values are guarded by `One cell in context` |
+| 3 Holdout (precomputed) | `Coverage, received only`, `Coverage, evaluable`, `Mean horizon (days)`, `Mean early/late deviation (days)`, `Unresolved lateness lower bound (days)`, `Category P90 coverage, …` | single-row guards |
+| 9 Validation | `Category P50/P90/received-rate mismatches`, `Vendor-cell P90 mismatches`, DAX vs reference values and differences | used on the hidden validation page; a value blank on one side only counts as a mismatch |
 
-Example pattern (all percentile measures follow it):
+Typical patterns:
 
 ```DAX
-Lead-time items :=
-CALCULATE ( COUNTROWS ( FactItem ), FactItem[InLeadTimeCohort] = TRUE () )
+Lead time P90 (days) =
+IF ( [Sample adequate],
+     CALCULATE ( PERCENTILE.INC ( FactItem[LeadTimeDays], 0.9 ), FactItem[InLeadTimeCohort] = TRUE () ) )
 
-Lead-time POs :=
-CALCULATE ( DISTINCTCOUNT ( FactItem[PODocument] ), FactItem[InLeadTimeCohort] = TRUE () )
+Excess horizon (days) =
+IF ( [One cell in context], SELECTEDVALUE ( VendorCell[ExcessHorizon] ) )
 
-Sample OK :=                       -- D12 guard: >= 30 items and >= 20 POs
-[Lead-time items] >= 30 && [Lead-time POs] >= 20
-
-Lead time P90 :=
-IF (
-    [Sample OK],
-    CALCULATE (
-        PERCENTILE.INC ( FactItem[LeadTimeDays], 0.90 ),
-        FactItem[InLeadTimeCohort] = TRUE ()
-    )
-)
-
-Received rate :=
-DIVIDE (
-    CALCULATE ( COUNTROWS ( FactItem ), FactItem[InFollowUpCohort] = TRUE (),
-                FactItem[ReceiptStatus] = "received" ),
-    [Follow-up items]
-)
+Global rank (selected method) =
+VAR m = SELECTEDVALUE ( RankingMethod[RankingKey], "horizon_x_items" )
+RETURN IF ( [One cell in context],
+    SWITCH ( m,
+        "horizon_x_items", SELECTEDVALUE ( VendorCell[GlobalRankHorizonXItems] ),
+        "value_days",      SELECTEDVALUE ( VendorCell[GlobalRankValueDays] ),
+        "horizon",         SELECTEDVALUE ( VendorCell[GlobalRankExcessHorizon] ),
+        "spread",          SELECTEDVALUE ( VendorCell[GlobalRankExcessSpread] ) ) )
 ```
 
-A boolean filter inside `CALCULATE` *adds* to the slicer filters on other columns,
-so the measures respond to spend area, vendor and date as expected.
-
-### 5b. Precomputed statistical measures (on `VendorCell`, `Holdout*`)
-
-- **Counts of cells** are valid aggregates: `Horizon-flagged cells` =
-  count of `VendorCell` with `QualifiesPrimary`, `BenchmarkOK` and `FlagHorizon`.
-  All headline counts use the same filter (`QualifiesPrimary && BenchmarkOK`, 417 cells).
-- **Cell-level values** use `SELECTEDVALUE`, which returns BLANK when more than one cell
-  is in context, so no visual can silently average intervals:
-  `Excess horizon (days) := SELECTEDVALUE ( VendorCell[ExcessHorizon] )`.
-- **Selectable ranking (D25):**
-
-```DAX
-Priority rank :=
-VAR m = SELECTEDVALUE ( RankingMethod[Key], "horizon_x_items" )   -- default
-RETURN
-    SWITCH (
-        m,
-        "horizon_x_items", SELECTEDVALUE ( VendorCell[RankHorizonXItems] ),
-        "value_days",      SELECTEDVALUE ( VendorCell[RankValueDays] ),
-        "horizon",         SELECTEDVALUE ( VendorCell[RankHorizon] ),
-        "spread",          SELECTEDVALUE ( VendorCell[RankSpread] )
-    )
-```
-
-- **Holdout:** coverage values are read from `HoldoutPolicy` as stored (both
-  received-only and evaluable coverage); they are never recomputed or averaged in DAX.
+Measure descriptions (shown as tooltips in the Data pane) carry the definitions and
+caveats, for example that recorded value is a prioritisation weight, not spend or loss.
 
 ## 6. Report pages
 
-1. **Procurement overview** (dynamic). Cohort funnel; category table with P50/P90/spread
-   and receipt-status rates; the speed vs spread chart; monthly PO volume. Slicers:
-   spend area, vendor, PO month. Footnote: lead time = PO creation to first valid
-   *recorded* receipt.
-2. **Supplier investigation and robustness** (precomputed). Flag counts on 417
-   benchmark-adequate cells with the illustrative global-null count; speed vs spread
-   scatter by profile; ranked candidate table with ranking-method slicer (default
-   horizon × items), excess horizon with interval, profile, sub-spend status and
-   doc-weight status side by side (no candidate is hidden by a robustness status); a
-   drill-through to one vendor cell showing its dynamic item-level distribution next to
-   the precomputed comparison.
-3. **Historical planning-policy evaluation** (precomputed). Horizon vs coverage curve
-   for category and vendor-else-category policies; table with both coverage metrics,
-   early/late deviation and unresolved lower bound; per-category P90 coverage (both
-   metrics); retro-retained sensitivity toggle; note that one decision date was tested.
+1. **Procurement overview** (dynamic):
+   - slicers for spend area, sub-spend area, vendor and PO month;
+   - a sample note and KPI cards;
+   - P50/P90 by spend area and by PO month;
+   - a spend-area KPI table;
+   - the fixed cohort funnel.
+2. **Supplier investigation and robustness** (precomputed):
+   - flag counts on the 417 benchmark-adequate cells, with the illustrative global-null
+     count;
+   - an excess-median vs excess-spread scatter, coloured by profile;
+   - the candidate table with global rank, excess P90 with CI, profile, sub-spend
+     estimate and status, equal-PO estimate and status, and recorded value.
+   - No robustness status hides a candidate.
+3. **Historical planning-policy evaluation** (precomputed):
+   - single-select population and retro-rule slicers;
+   - a horizon vs coverage trade-off chart;
+   - coverage by percentile;
+   - the policy table;
+   - the per-category P90 coverage table.
+4. **Validation** (hidden in reading view): mismatch counts and the DAX vs Python matrix.
 
-## 7. Validation procedure (before any page is considered done)
+Deferred, as agreed: drill-through pages and custom visuals.
 
-1. **Row counts** after load: `FactItem` 220,186; lead-time cohort 171,983; follow-up
-   cohort 182,524; `VendorCell` 460 (419 primary, 417 benchmark OK).
-2. **Dynamic vs Python:** a hidden matrix of spend area × {P50, P90, received rate}
-   from DAX next to `Ref_CategoryKPI`, with a difference column; all differences must
-   be < 1e-6.
-3. **Dynamic vs precomputed:** for three vendor cells, the DAX P90 filtered to that
-   vendor and spend area must equal `VendorCell[VendorP90]`.
-4. **Slicer behaviour:** with a date slicer applied on page 1, page 2 counts must not
-   change; selecting two cells must blank cell-level measures.
-5. **Holdout:** page 3 figures must equal `holdout_policy_eval.csv` exactly.
-6. Record the checks (screenshot or exported table) in `reports/powerbi_validation.md`.
+## 7. Files and Git
 
-## 8. Setup outline (Power BI Desktop, Windows)
+```
+powerbi/ProcurementReliability.pbip
+powerbi/ProcurementReliability.SemanticModel/  definition.pbism, .platform, definition/*.tmdl
+powerbi/ProcurementReliability.Report/         definition.pbir, .platform, definition/**.json, StaticResources/
+```
 
-1. Install Power BI Desktop (free, Microsoft Store).
-2. Run `python src/11_powerbi_export.py` (after approval of this proposal).
-3. In Power BI: *Get data → Text/CSV* for each file, via a `DataFolder` parameter so the
-   folder can be changed in one place; set column types in Power Query.
-4. *Model view*: create the relationships in section 3, mark `DimDate` as date table,
-   hide key columns and `Ref_CategoryKPI` from report view.
-5. Create measures in a dedicated empty table `_Measures`, grouped in display folders
-   (Descriptive, Statistical, Holdout).
-6. Save as a **Power BI project (`.pbip`)**: the model and report are stored as text files
-   that Git can diff; the local data cache is git-ignored.
-
-## 9. Open questions for review
-
-- `FactItem` limited to Standard items (all analyses use them); the funnel from all
-  251,734 items is a small precomputed table. Agree?
-- Include sub-spend area as a slicer on page 1 (dynamic only), or leave it out to keep
-  the page simple?
-- Commit the `.pbip` project (text, no data) to this repository?
+- Formats match what Power BI Desktop 2.161 writes for a new project: TMDL
+  compatibility level 1606, PBIR report 3.5.0, page 2.2.0, visual container 2.13.0.
+- Git-ignored:
+  - `data/powerbi/`;
+  - `**/.pbi/cache.abf`;
+  - `**/.pbi/localSettings.json`;
+  - `**/.pbi/unappliedChanges.json`;
+  - `*.pbix`.
+- `DataFolder` is committed as the placeholder
+  `C:\path\to\procurement-reliability-analytics\data\powerbi\`. Each user sets the real
+  path locally, ending with a path separator; see the README.
+- `powerbi/.generated.json` records the SHA-256 of every generated file. Step 12 uses it
+  to refuse overwriting a project that was edited after generation.
