@@ -3,8 +3,8 @@ table CohortFunnel
 
 	column StepOrder
 		dataType: int64
-		formatString: #,0
 		isHidden
+		formatString: #,0
 		lineageTag: 071a3e77-15b5-57d9-94b9-466347d84ee8
 		summarizeBy: none
 		sourceColumn: StepOrder
@@ -28,6 +28,15 @@ table CohortFunnel
 		sourceColumn: Items
 
 		annotation SummarizationSetBy = User
+
+	/// Short display label for Step (same population definitions; full wording in Step).
+	column StepShort = SWITCH ( CohortFunnel[StepOrder], 1, "All items in the log", 2, "Standard items", 3, "≥ 90 days follow-up", 4, "Valid recorded receipt", 5, "Not retroactive = lead-time cohort", 6, "Classified spend area", CohortFunnel[Step] )
+		dataType: string
+		lineageTag: 489ebb4d-5333-53ec-843f-3eb876ce0701
+		summarizeBy: none
+		sortByColumn: StepOrder
+
+		annotation SummarizationSetBy = Automatic
 
 	partition CohortFunnel = m
 		mode: import

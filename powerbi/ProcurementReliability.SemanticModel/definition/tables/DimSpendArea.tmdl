@@ -20,8 +20,8 @@ table DimSpendArea
 
 	column LeadTimeItemsAllPeriods
 		dataType: int64
-		formatString: #,0
 		isHidden
+		formatString: #,0
 		lineageTag: c218bb15-b3d3-5ad8-a17d-9b71379fd964
 		summarizeBy: none
 		sourceColumn: LeadTimeItemsAllPeriods
@@ -30,8 +30,8 @@ table DimSpendArea
 
 	column SortOrder
 		dataType: int64
-		formatString: #,0
 		isHidden
+		formatString: #,0
 		lineageTag: c9e8486e-6893-5d02-bcc5-26fdf83f45c0
 		summarizeBy: none
 		sourceColumn: SortOrder

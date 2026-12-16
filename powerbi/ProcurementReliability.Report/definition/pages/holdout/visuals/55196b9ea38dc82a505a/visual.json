@@ -1,11 +1,11 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "55196b9ea38dc82a505a",
   "position": {
     "x": 524,
-    "y": 148,
+    "y": 268,
     "z": 6000,
-    "height": 300,
+    "height": 202,
     "width": 740,
     "tabOrder": 6000
   },
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "HoldoutPolicy.Percentile",
-              "nativeQueryRef": "Percentile"
+              "nativeQueryRef": "Percentile",
+              "active": true
             }
           ]
         },
@@ -122,6 +123,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Category horizon vs vendor horizon with category fallback'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "6022bf5e4cb5f30c1763",
   "position": {
-    "x": 880,
-    "y": 456,
+    "x": 804,
+    "y": 478,
     "z": 8000,
-    "height": 256,
-    "width": 384,
+    "height": 234,
+    "width": 460,
     "tabOrder": 8000
   },
   "visual": {
@@ -142,6 +142,13 @@
                   "Value": "9D"
                 }
               }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
             }
           }
         }
@@ -156,6 +163,78 @@
                 }
               }
             }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "130D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DimSpendArea.SpendArea"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "64D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Category P90 test lines"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "66D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Training P90 (days)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "76D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Category P90 coverage, received only"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "70D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Category P90 coverage, evaluable"
           }
         }
       ]
@@ -174,7 +253,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Per-category coverage, category P90 policy'"
+                  "Value": "'Per-category coverage, category P90'"
                 }
               }
             }
@@ -194,7 +273,20 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'All evaluable test lines, retro excluded: a broader population; not affected by the slicers'"
+                  "Value": "'All evaluable · retro excluded'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

@@ -1,0 +1,178 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1386.9990780304845,
+            "y": 297.37011713172137
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "898bf702-7843-504b-9e4c-fbdffc95f783",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1670.9990780304845,
+            "y": 371.37011713172137
+          },
+          "nodeIndex": "CohortFunnel",
+          "nodeLineageTag": "d1706134-5763-5f80-aa1c-107f4d63b5a8",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 75.291072984112247
+          },
+          "nodeIndex": "DimDate",
+          "nodeLineageTag": "48ab6979-332d-549d-a47e-d49c43f27962",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 788.82644836129668,
+            "y": 318.54028877014377
+          },
+          "nodeIndex": "DimSpendArea",
+          "nodeLineageTag": "c3f8141b-9dcc-5dd1-b54d-5d4bc9851fb2",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 275.99347604351942,
+            "y": 623.39764234761969
+          },
+          "nodeIndex": "DimVendor",
+          "nodeLineageTag": "efac9c94-aa0f-54e4-a0b4-72b465fcbaf4",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.2221256095587,
+            "y": 194.51921650861118
+          },
+          "nodeIndex": "FactItem",
+          "nodeLineageTag": "ce2bb4ef-75ad-5209-af9a-761e01321d35",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 868.82574303010415,
+            "y": -50
+          },
+          "nodeIndex": "HoldoutCategoryP90",
+          "nodeLineageTag": "9ebd3693-a50c-5cab-8149-d53b451d7fa0",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1152.9990780304845,
+            "y": 294.07171916565659
+          },
+          "nodeIndex": "HoldoutHorizon",
+          "nodeLineageTag": "411ad7b0-b858-5ea3-a367-17d8a0cd7517",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1954.9990780304845,
+            "y": 297.37011713172137
+          },
+          "nodeIndex": "HoldoutPolicy",
+          "nodeLineageTag": "7e79f8e7-dd89-57b2-8134-701ad0fd2a9b",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2238.9990780304843,
+            "y": 359.37011713172137
+          },
+          "nodeIndex": "RankingMethod",
+          "nodeLineageTag": "2af58953-3990-59be-b5f0-fafec04f9913",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1073.0036415167929,
+            "y": 544.3035223605151
+          },
+          "nodeIndex": "RefCategoryKPI",
+          "nodeLineageTag": "e20d72af-14f7-5529-b847-ec62e5e5d135",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 560.21148390404039,
+            "y": 544.74023426344286
+          },
+          "nodeIndex": "VendorCell",
+          "nodeLineageTag": "45564b5c-07ef-5970-ae23-617d44048432",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

@@ -19,4 +19,5 @@ data/powerbi/
 **/.pbi/cache.abf
 **/.pbi/localSettings.json
 **/.pbi/unappliedChanges.json
+**/.pbi/editorSettings.json
 *.pbix

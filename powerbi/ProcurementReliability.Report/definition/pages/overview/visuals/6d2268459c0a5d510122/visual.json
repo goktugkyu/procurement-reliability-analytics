@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "6d2268459c0a5d510122",
   "position": {
     "x": 16,
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "DimSpendArea.SpendArea",
-              "nativeQueryRef": "SpendArea"
+              "nativeQueryRef": "SpendArea",
+              "active": true
             }
           ]
         }
@@ -66,8 +67,31 @@
             }
           }
         }
+      ],
+      "general": [
+        {
+          "properties": {}
+        }
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "0ee4716d8f03d404a08d",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimSpendArea"
+              }
+            },
+            "Property": "SpendArea"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
   }
 }

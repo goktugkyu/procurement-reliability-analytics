@@ -410,6 +410,14 @@ table VendorCell
 
 		annotation SummarizationSetBy = User
 
+	/// Flags detected, as a short label for Profile (same meaning). Flags not listed were not detected; that does not show the vendor equals its peers.
+	column ProfileShort = SWITCH ( VendorCell[Profile], "slower; wider spread", "Slower + wider spread", "slower; no detected increase in spread", "Slower", "wider spread; not detected slower", "Wider spread", "longer horizon only", "Longer P90 only", "no detected excess", "None", VendorCell[Profile] )
+		dataType: string
+		lineageTag: 3e6c9cab-0d25-521c-80cc-b7a71cb21bb0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	partition VendorCell = m
 		mode: import
 		source =

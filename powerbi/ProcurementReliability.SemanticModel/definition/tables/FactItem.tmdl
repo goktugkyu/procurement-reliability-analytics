@@ -46,8 +46,8 @@ table FactItem
 
 	column POCreatedDate
 		dataType: dateTime
-		formatString: yyyy-mm-dd
 		isHidden
+		formatString: yyyy-mm-dd
 		lineageTag: 4774320b-19ef-55b0-b7a2-a39e3bc7121a
 		summarizeBy: none
 		sourceColumn: POCreatedDate

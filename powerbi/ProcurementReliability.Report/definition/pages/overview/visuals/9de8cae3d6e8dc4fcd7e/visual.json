@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "9de8cae3d6e8dc4fcd7e",
   "position": {
     "x": 16,
-    "y": 234,
+    "y": 240,
     "z": 13000,
-    "height": 250,
-    "width": 620,
+    "height": 240,
+    "width": 420,
     "tabOrder": 13000
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "DimSpendArea.SpendArea",
-              "nativeQueryRef": "SpendArea"
+              "nativeQueryRef": "SpendArea",
+              "active": true
             }
           ]
         },
@@ -119,7 +120,20 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Lead-time cohort; spend areas below 30 items or 20 POs are blank'"
+                  "Value": "'Blank below 30 items or 20 POs'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

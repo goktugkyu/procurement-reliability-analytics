@@ -1,11 +1,11 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "a5c9e60720de645bcaa7",
   "position": {
     "x": 16,
-    "y": 148,
+    "y": 268,
     "z": 5000,
-    "height": 300,
+    "height": 202,
     "width": 500,
     "tabOrder": 5000
   },
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "HoldoutPolicy.Percentile",
-              "nativeQueryRef": "Percentile"
+              "nativeQueryRef": "Percentile",
+              "active": true
             }
           ]
         },
@@ -46,42 +47,6 @@
               },
               "queryRef": "HoldoutPolicy.PolicyFamily",
               "nativeQueryRef": "PolicyFamily"
-            }
-          ]
-        },
-        "X": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Mean horizon (days)"
-                }
-              },
-              "queryRef": "_Measures.Mean horizon (days)",
-              "nativeQueryRef": "Mean horizon (days)"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Coverage, received only"
-                }
-              },
-              "queryRef": "_Measures.Coverage, received only",
-              "nativeQueryRef": "Coverage, received only"
             }
           ]
         },
@@ -114,6 +79,43 @@
               },
               "queryRef": "_Measures.Share more than 7 days late",
               "nativeQueryRef": "Share more than 7 days late"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Mean horizon (days)"
+                }
+              },
+              "queryRef": "_Measures.Mean horizon (days)",
+              "nativeQueryRef": "Mean horizon (days)",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Coverage, received only"
+                }
+              },
+              "queryRef": "_Measures.Coverage, received only",
+              "nativeQueryRef": "Coverage, received only"
             }
           ]
         }
@@ -153,7 +155,20 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Each point = one policy at P50 / P75 / P90 / P95'"
+                  "Value": "'y: coverage of received orders · x: mean horizon (days)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -161,6 +176,41 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   }
 }

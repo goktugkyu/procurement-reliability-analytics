@@ -381,8 +381,7 @@ table _Measures
 
 	partition _Measures = m
 		mode: import
-		source =
-				#table(type table [Placeholder = text], {})
+		source = #table(type table [Placeholder = text], {})
 
 	annotation PBI_ResultType = Table
 

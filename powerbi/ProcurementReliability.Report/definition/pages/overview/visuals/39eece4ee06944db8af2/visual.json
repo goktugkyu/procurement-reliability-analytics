@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "39eece4ee06944db8af2",
   "position": {
-    "x": 644,
-    "y": 234,
+    "x": 444,
+    "y": 240,
     "z": 14000,
-    "height": 250,
-    "width": 620,
+    "height": 240,
+    "width": 420,
     "tabOrder": 14000
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "DimDate.YearMonth",
-              "nativeQueryRef": "YearMonth"
+              "nativeQueryRef": "YearMonth",
+              "active": true
             }
           ]
         },
@@ -119,7 +120,20 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Later months have less follow-up; the primary cohort ends 90 days before the log end'"
+                  "Value": "'Shorter follow-up in later months'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

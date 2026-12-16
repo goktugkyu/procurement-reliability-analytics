@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "327be0ac2b3311595c48",
   "position": {
     "x": 16,
-    "y": 234,
+    "y": 240,
     "z": 11000,
-    "height": 478,
-    "width": 420,
+    "height": 472,
+    "width": 400,
     "tabOrder": 11000
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "VendorCell.CellKey",
-              "nativeQueryRef": "CellKey"
+              "nativeQueryRef": "CellKey",
+              "active": true
             }
           ]
         },
@@ -41,47 +42,12 @@
                       "Entity": "VendorCell"
                     }
                   },
-                  "Property": "Profile"
+                  "Property": "ProfileShort"
                 }
               },
-              "queryRef": "VendorCell.Profile",
-              "nativeQueryRef": "Profile"
-            }
-          ]
-        },
-        "X": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Excess median (days)"
-                }
-              },
-              "queryRef": "_Measures.Excess median (days)",
-              "nativeQueryRef": "Excess median (days)"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Excess spread (days)"
-                }
-              },
-              "queryRef": "_Measures.Excess spread (days)",
-              "nativeQueryRef": "Excess spread (days)"
+              "queryRef": "VendorCell.ProfileShort",
+              "nativeQueryRef": "ProfileShort",
+              "displayName": "Profile"
             }
           ]
         },
@@ -118,6 +84,43 @@
               "displayName": "Excess horizon (d)"
             }
           ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Excess median (days)"
+                }
+              },
+              "queryRef": "_Measures.Excess median (days)",
+              "nativeQueryRef": "Excess median (days)",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Excess spread (days)"
+                }
+              },
+              "queryRef": "_Measures.Excess spread (days)",
+              "nativeQueryRef": "Excess spread (days)"
+            }
+          ]
         }
       }
     },
@@ -135,7 +138,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Slower vs wider spread than peers (days)'"
+                  "Value": "'Excess median vs excess spread (days)'"
                 }
               }
             }
@@ -155,7 +158,20 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'417 benchmark-adequate cells; colour = detected flags only'"
+                  "Value": "'417 adequate cells · no flag ≠ equal to peers'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -163,7 +179,50 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Right'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "titleText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Flags detected'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   },
   "filterConfig": {
     "filters": [

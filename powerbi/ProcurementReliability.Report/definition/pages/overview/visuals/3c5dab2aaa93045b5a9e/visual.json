@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "3c5dab2aaa93045b5a9e",
   "position": {
     "x": 268,
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "FactItem.SubSpendArea",
-              "nativeQueryRef": "SubSpendArea"
+              "nativeQueryRef": "SubSpendArea",
+              "active": true
             }
           ]
         }

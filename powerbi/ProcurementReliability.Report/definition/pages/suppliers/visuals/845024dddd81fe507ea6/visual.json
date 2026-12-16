@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "845024dddd81fe507ea6",
   "position": {
-    "x": 444,
-    "y": 234,
+    "x": 424,
+    "y": 240,
     "z": 12000,
-    "height": 478,
-    "width": 820,
+    "height": 472,
+    "width": 840,
     "tabOrder": 12000
   },
   "visual": {
@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Global rank (selected method)",
               "nativeQueryRef": "Global rank (selected method)",
-              "displayName": "Global rank"
+              "displayName": "Rank"
             },
             {
               "field": {
@@ -113,12 +113,12 @@
                       "Entity": "VendorCell"
                     }
                   },
-                  "Property": "Profile"
+                  "Property": "ProfileShort"
                 }
               },
-              "queryRef": "VendorCell.Profile",
-              "nativeQueryRef": "Profile",
-              "displayName": "Profile"
+              "queryRef": "VendorCell.ProfileShort",
+              "nativeQueryRef": "ProfileShort",
+              "displayName": "Flags detected"
             },
             {
               "field": {
@@ -193,7 +193,7 @@
               },
               "queryRef": "_Measures.Cell recorded value (EUR)",
               "nativeQueryRef": "Cell recorded value (EUR)",
-              "displayName": "Recorded value (EUR)"
+              "displayName": "Value (EUR)"
             }
           ]
         }
@@ -224,7 +224,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "8D"
                 }
               }
             },
@@ -244,7 +244,14 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "8D"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -261,6 +268,176 @@
                 }
               }
             }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "36D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Global rank (selected method)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "86D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "VendorCell.SpendArea"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "88D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "VendorCell.VendorID"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "40D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Cell items"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "48D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Excess horizon (days)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "70D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Excess horizon 95% CI"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "96D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "VendorCell.ProfileShort"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "52D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Sub-spend excess horizon (days)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "94D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "VendorCell.SubSpendStatus"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "52D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Equal-PO excess horizon (days)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "62D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "VendorCell.DocWeightStatus"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "64D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Cell recorded value (EUR)"
           }
         }
       ]
@@ -299,7 +476,20 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Sorted by the selected ranking method; recorded value is a prioritisation weight, not a loss'"
+                  "Value": "'Sorted by the selected method · recorded value is a prioritisation weight, not a loss'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

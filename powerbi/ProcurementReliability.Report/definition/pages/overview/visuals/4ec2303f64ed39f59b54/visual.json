@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "4ec2303f64ed39f59b54",
   "position": {
-    "x": 876,
-    "y": 492,
+    "x": 872,
+    "y": 240,
     "z": 16000,
-    "height": 220,
-    "width": 388,
+    "height": 240,
+    "width": 392,
     "tabOrder": 16000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "CohortFunnel"
                     }
                   },
-                  "Property": "Step"
+                  "Property": "StepShort"
                 }
               },
-              "queryRef": "CohortFunnel.Step",
-              "nativeQueryRef": "Step",
+              "queryRef": "CohortFunnel.StepShort",
+              "nativeQueryRef": "StepShort",
               "displayName": "Cohort step"
             },
             {
@@ -58,7 +58,7 @@
                     "Entity": "CohortFunnel"
                   }
                 },
-                "Property": "Step"
+                "Property": "StepShort"
               }
             },
             "direction": "Ascending"
@@ -97,6 +97,13 @@
                   "Value": "9D"
                 }
               }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
             }
           }
         }
@@ -111,6 +118,36 @@
                 }
               }
             }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "250D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "CohortFunnel.StepShort"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "80D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "CohortFunnel.Items"
           }
         }
       ]
@@ -142,14 +179,20 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
-            },
-            "text": {
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "'Not filtered by any slicer'"
+                  "Value": "false"
                 }
               }
             }

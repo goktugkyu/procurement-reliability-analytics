@@ -1,11 +1,11 @@
 table DimDate
-	dataCategory: Time
 	lineageTag: 48ab6979-332d-549d-a47e-d49c43f27962
+	dataCategory: Time
 
 	column Date
 		dataType: dateTime
-		formatString: yyyy-mm-dd
 		isKey
+		formatString: yyyy-mm-dd
 		lineageTag: 2d6de59e-f129-52bb-9dfd-fb33d3cb2d2d
 		summarizeBy: none
 		sourceColumn: Date
@@ -43,8 +43,8 @@ table DimDate
 
 	column YearMonthSort
 		dataType: int64
-		formatString: #,0
 		isHidden
+		formatString: #,0
 		lineageTag: 295e353c-088e-5046-a85b-e0fca7d6ae76
 		summarizeBy: none
 		sourceColumn: YearMonthSort

@@ -29,8 +29,8 @@ table RankingMethod
 
 	column SortOrder
 		dataType: int64
-		formatString: #,0
 		isHidden
+		formatString: #,0
 		lineageTag: e8626c04-6539-5740-8dab-b4e40a3e65a6
 		summarizeBy: none
 		sourceColumn: SortOrder
