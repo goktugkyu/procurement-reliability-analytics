@@ -1,0 +1,23 @@
+table DimVendor
+	lineageTag: efac9c94-aa0f-54e4-a0b4-72b465fcbaf4
+
+	column VendorID
+		dataType: string
+		lineageTag: 2f21888c-03e7-51b8-8aed-1ac4c13108af
+		summarizeBy: none
+		sourceColumn: VendorID
+
+		annotation SummarizationSetBy = User
+
+	partition DimVendor = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DimVendor.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"VendorID", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

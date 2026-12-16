@@ -1,0 +1,424 @@
+table VendorCell
+	lineageTag: 45564b5c-07ef-5970-ae23-617d44048432
+
+	column CellKey
+		dataType: string
+		lineageTag: d21f2902-894d-593f-aff8-3d123d20ae0d
+		summarizeBy: none
+		sourceColumn: CellKey
+
+		annotation SummarizationSetBy = User
+
+	column SpendArea
+		dataType: string
+		lineageTag: d78efd50-e4d2-5e7e-a409-c006d78d7873
+		summarizeBy: none
+		sourceColumn: SpendArea
+
+		annotation SummarizationSetBy = User
+
+	column VendorID
+		dataType: string
+		lineageTag: a6742b88-268c-5915-9862-74701571065e
+		summarizeBy: none
+		sourceColumn: VendorID
+
+		annotation SummarizationSetBy = User
+
+	column Items
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9645f323-e5d2-51e2-953b-c49b2cf1a66b
+		summarizeBy: none
+		sourceColumn: Items
+
+		annotation SummarizationSetBy = User
+
+	column Documents
+		dataType: int64
+		formatString: #,0
+		lineageTag: c832ca18-d565-58b6-b06e-78748daa1188
+		summarizeBy: none
+		sourceColumn: Documents
+
+		annotation SummarizationSetBy = User
+
+	column RecordedValueEUR
+		dataType: double
+		formatString: 0.0
+		lineageTag: 515186e4-2c6c-502c-9613-9892c666e2d8
+		summarizeBy: none
+		sourceColumn: RecordedValueEUR
+
+		annotation SummarizationSetBy = User
+
+	column PeerItems
+		dataType: int64
+		formatString: #,0
+		lineageTag: 4b3e45a3-672e-5899-87a5-a42055d24c9e
+		summarizeBy: none
+		sourceColumn: PeerItems
+
+		annotation SummarizationSetBy = User
+
+	column PeerDocuments
+		dataType: int64
+		formatString: #,0
+		lineageTag: 36dd5a90-9015-5223-b171-c4bcd0fb2a1b
+		summarizeBy: none
+		sourceColumn: PeerDocuments
+
+		annotation SummarizationSetBy = User
+
+	column PeerVendors
+		dataType: int64
+		formatString: #,0
+		lineageTag: 08807814-c48e-5a63-bbe6-22bc687056e0
+		summarizeBy: none
+		sourceColumn: PeerVendors
+
+		annotation SummarizationSetBy = User
+
+	column VendorShareOfArea
+		dataType: double
+		formatString: 0.0
+		lineageTag: 7c0ef1af-2234-5b9c-bf98-fee9c4f858b5
+		summarizeBy: none
+		sourceColumn: VendorShareOfArea
+
+		annotation SummarizationSetBy = User
+
+	column VendorP50
+		dataType: double
+		formatString: 0.0
+		lineageTag: 591801a2-8e45-5375-8911-a1e5912c1674
+		summarizeBy: none
+		sourceColumn: VendorP50
+
+		annotation SummarizationSetBy = User
+
+	column VendorP90
+		dataType: double
+		formatString: 0.0
+		lineageTag: 30631053-d001-54be-bb33-b40439577fcf
+		summarizeBy: none
+		sourceColumn: VendorP90
+
+		annotation SummarizationSetBy = User
+
+	column VendorSpread
+		dataType: double
+		formatString: 0.0
+		lineageTag: ec3667cf-e38e-59b7-bb61-261a13137776
+		summarizeBy: none
+		sourceColumn: VendorSpread
+
+		annotation SummarizationSetBy = User
+
+	column PeerP50
+		dataType: double
+		formatString: 0.0
+		lineageTag: e843f358-ef36-5f9a-812b-eab65cbb9d01
+		summarizeBy: none
+		sourceColumn: PeerP50
+
+		annotation SummarizationSetBy = User
+
+	column PeerP90
+		dataType: double
+		formatString: 0.0
+		lineageTag: d2349301-0289-55d0-aba2-8b1ccb90ad53
+		summarizeBy: none
+		sourceColumn: PeerP90
+
+		annotation SummarizationSetBy = User
+
+	column PeerSpread
+		dataType: double
+		formatString: 0.0
+		lineageTag: 983cbc85-b0eb-530d-8750-17820e409e93
+		summarizeBy: none
+		sourceColumn: PeerSpread
+
+		annotation SummarizationSetBy = User
+
+	column ExcessMedian
+		dataType: double
+		formatString: 0.0
+		lineageTag: 4fb6a633-aabe-561a-8876-903e33eab896
+		summarizeBy: none
+		sourceColumn: ExcessMedian
+
+		annotation SummarizationSetBy = User
+
+	column ExcessMedianLo
+		dataType: double
+		formatString: 0.0
+		lineageTag: 5456892b-3ea0-5dc5-8b1c-076a5e684f3e
+		summarizeBy: none
+		sourceColumn: ExcessMedianLo
+
+		annotation SummarizationSetBy = User
+
+	column ExcessMedianHi
+		dataType: double
+		formatString: 0.0
+		lineageTag: 227bba2b-a6b7-5eff-98f3-7dc1df241b74
+		summarizeBy: none
+		sourceColumn: ExcessMedianHi
+
+		annotation SummarizationSetBy = User
+
+	column ExcessHorizon
+		dataType: double
+		formatString: 0.0
+		lineageTag: cb380ff8-98b0-5f1a-bb35-4ca2d3b4e8cc
+		summarizeBy: none
+		sourceColumn: ExcessHorizon
+
+		annotation SummarizationSetBy = User
+
+	column ExcessHorizonLo
+		dataType: double
+		formatString: 0.0
+		lineageTag: 07d3e3ba-17c7-5f6c-9c35-65c0f9aef807
+		summarizeBy: none
+		sourceColumn: ExcessHorizonLo
+
+		annotation SummarizationSetBy = User
+
+	column ExcessHorizonHi
+		dataType: double
+		formatString: 0.0
+		lineageTag: f573b6de-a0f9-5da4-85ef-7f896b3db924
+		summarizeBy: none
+		sourceColumn: ExcessHorizonHi
+
+		annotation SummarizationSetBy = User
+
+	column ExcessSpread
+		dataType: double
+		formatString: 0.0
+		lineageTag: f7872f31-84e8-5556-981d-97db78811c16
+		summarizeBy: none
+		sourceColumn: ExcessSpread
+
+		annotation SummarizationSetBy = User
+
+	column ExcessSpreadLo
+		dataType: double
+		formatString: 0.0
+		lineageTag: 67470325-2596-588f-826f-d73b252d0a8e
+		summarizeBy: none
+		sourceColumn: ExcessSpreadLo
+
+		annotation SummarizationSetBy = User
+
+	column ExcessSpreadHi
+		dataType: double
+		formatString: 0.0
+		lineageTag: e5427c3e-0c83-5b94-8b22-7667a9f68be8
+		summarizeBy: none
+		sourceColumn: ExcessSpreadHi
+
+		annotation SummarizationSetBy = User
+
+	column FlagSlower
+		dataType: boolean
+		lineageTag: 260c8114-f93a-58e1-8509-0829fd93f07f
+		summarizeBy: none
+		sourceColumn: FlagSlower
+
+		annotation SummarizationSetBy = User
+
+	column FlagFaster
+		dataType: boolean
+		lineageTag: 3018dd84-745e-5552-b86c-c8c17d94f5f8
+		summarizeBy: none
+		sourceColumn: FlagFaster
+
+		annotation SummarizationSetBy = User
+
+	column FlagHorizon
+		dataType: boolean
+		lineageTag: 2667966e-c91a-527b-a6df-436ded575071
+		summarizeBy: none
+		sourceColumn: FlagHorizon
+
+		annotation SummarizationSetBy = User
+
+	column FlagWiderSpread
+		dataType: boolean
+		lineageTag: 70ebf78a-8924-52db-8457-0a27087a03ac
+		summarizeBy: none
+		sourceColumn: FlagWiderSpread
+
+		annotation SummarizationSetBy = User
+
+	column Profile
+		dataType: string
+		lineageTag: 9af25826-e2f9-5a30-97f4-61599a67bab6
+		summarizeBy: none
+		sourceColumn: Profile
+
+		annotation SummarizationSetBy = User
+
+	column QualifiesPrimary
+		dataType: boolean
+		lineageTag: bfb01e71-99ab-5d69-8596-87e7405d84f8
+		summarizeBy: none
+		sourceColumn: QualifiesPrimary
+
+		annotation SummarizationSetBy = User
+
+	column BenchmarkOK
+		dataType: boolean
+		lineageTag: 8817b3ce-12f1-5194-8088-3b2dc8229fd9
+		summarizeBy: none
+		sourceColumn: BenchmarkOK
+
+		annotation SummarizationSetBy = User
+
+	column IsCandidate
+		dataType: boolean
+		lineageTag: 62bc5004-cdda-5f3e-82e4-e1549f985a41
+		summarizeBy: none
+		sourceColumn: IsCandidate
+
+		annotation SummarizationSetBy = User
+
+	column ScoreHorizonXItems
+		dataType: double
+		formatString: 0.0
+		lineageTag: cdcbef73-ec96-5901-9ced-9b87fc39da7d
+		summarizeBy: none
+		sourceColumn: ScoreHorizonXItems
+
+		annotation SummarizationSetBy = User
+
+	column ScoreValueDays
+		dataType: double
+		formatString: 0.0
+		lineageTag: b92f9e97-27d6-5764-9724-5e8700763056
+		summarizeBy: none
+		sourceColumn: ScoreValueDays
+
+		annotation SummarizationSetBy = User
+
+	column GlobalRankHorizonXItems
+		dataType: int64
+		formatString: #,0
+		lineageTag: 4f74254a-7086-5fa4-89ec-7f9666034ba3
+		summarizeBy: none
+		sourceColumn: GlobalRankHorizonXItems
+
+		annotation SummarizationSetBy = User
+
+	column GlobalRankValueDays
+		dataType: int64
+		formatString: #,0
+		lineageTag: abf43a63-6852-50f7-abb0-c329863bcdf2
+		summarizeBy: none
+		sourceColumn: GlobalRankValueDays
+
+		annotation SummarizationSetBy = User
+
+	column GlobalRankExcessHorizon
+		dataType: int64
+		formatString: #,0
+		lineageTag: beb8497b-f6bb-578b-9b9a-0952eaff9567
+		summarizeBy: none
+		sourceColumn: GlobalRankExcessHorizon
+
+		annotation SummarizationSetBy = User
+
+	column GlobalRankExcessSpread
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2667af63-9db9-512c-af51-c03da62e610a
+		summarizeBy: none
+		sourceColumn: GlobalRankExcessSpread
+
+		annotation SummarizationSetBy = User
+
+	column SubSpendArea
+		dataType: string
+		lineageTag: f715e510-5085-528b-aed9-01022544329b
+		summarizeBy: none
+		sourceColumn: SubSpendArea
+
+		annotation SummarizationSetBy = User
+
+	column SubSpendExcessHorizon
+		dataType: double
+		formatString: 0.0
+		lineageTag: 0ee13c7a-91f1-52e2-8231-0d7d32a49b8e
+		summarizeBy: none
+		sourceColumn: SubSpendExcessHorizon
+
+		annotation SummarizationSetBy = User
+
+	column SubSpendExcessHorizonLo
+		dataType: double
+		formatString: 0.0
+		lineageTag: 711e0896-aee7-5871-b01d-7833581a202d
+		summarizeBy: none
+		sourceColumn: SubSpendExcessHorizonLo
+
+		annotation SummarizationSetBy = User
+
+	column SubSpendExcessHorizonHi
+		dataType: double
+		formatString: 0.0
+		lineageTag: fa157b86-4f09-50df-84db-866121c07caa
+		summarizeBy: none
+		sourceColumn: SubSpendExcessHorizonHi
+
+		annotation SummarizationSetBy = User
+
+	column SubSpendStatus
+		dataType: string
+		lineageTag: ea3b99e3-992b-5ec7-998a-1c2c4d3ac9c2
+		summarizeBy: none
+		sourceColumn: SubSpendStatus
+
+		annotation SummarizationSetBy = User
+
+	column ExcessHorizonItemInvCDF
+		dataType: double
+		formatString: 0.0
+		lineageTag: 04bcab4b-1211-57ca-b3ba-afde5e08bf62
+		summarizeBy: none
+		sourceColumn: ExcessHorizonItemInvCDF
+
+		annotation SummarizationSetBy = User
+
+	column ExcessHorizonDocWeighted
+		dataType: double
+		formatString: 0.0
+		lineageTag: 8995cedf-e68c-5e96-ac6a-3e7c34c6f6eb
+		summarizeBy: none
+		sourceColumn: ExcessHorizonDocWeighted
+
+		annotation SummarizationSetBy = User
+
+	column DocWeightStatus
+		dataType: string
+		lineageTag: 7606fd41-2636-5ec8-a734-e291fc18b7b9
+		summarizeBy: none
+		sourceColumn: DocWeightStatus
+
+		annotation SummarizationSetBy = User
+
+	partition VendorCell = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "VendorCell.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"CellKey", type text}, {"SpendArea", type text}, {"VendorID", type text}, {"Items", Int64.Type}, {"Documents", Int64.Type}, {"RecordedValueEUR", type number}, {"PeerItems", Int64.Type}, {"PeerDocuments", Int64.Type}, {"PeerVendors", Int64.Type}, {"VendorShareOfArea", type number}, {"VendorP50", type number}, {"VendorP90", type number}, {"VendorSpread", type number}, {"PeerP50", type number}, {"PeerP90", type number}, {"PeerSpread", type number}, {"ExcessMedian", type number}, {"ExcessMedianLo", type number}, {"ExcessMedianHi", type number}, {"ExcessHorizon", type number}, {"ExcessHorizonLo", type number}, {"ExcessHorizonHi", type number}, {"ExcessSpread", type number}, {"ExcessSpreadLo", type number}, {"ExcessSpreadHi", type number}, {"FlagSlower", type logical}, {"FlagFaster", type logical}, {"FlagHorizon", type logical}, {"FlagWiderSpread", type logical}, {"Profile", type text}, {"QualifiesPrimary", type logical}, {"BenchmarkOK", type logical}, {"IsCandidate", type logical}, {"ScoreHorizonXItems", type number}, {"ScoreValueDays", type number}, {"GlobalRankHorizonXItems", Int64.Type}, {"GlobalRankValueDays", Int64.Type}, {"GlobalRankExcessHorizon", Int64.Type}, {"GlobalRankExcessSpread", Int64.Type}, {"SubSpendArea", type text}, {"SubSpendExcessHorizon", type number}, {"SubSpendExcessHorizonLo", type number}, {"SubSpendExcessHorizonHi", type number}, {"SubSpendStatus", type text}, {"ExcessHorizonItemInvCDF", type number}, {"ExcessHorizonDocWeighted", type number}, {"DocWeightStatus", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

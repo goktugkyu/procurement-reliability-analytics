@@ -1,0 +1,43 @@
+table CohortFunnel
+	lineageTag: d1706134-5763-5f80-aa1c-107f4d63b5a8
+
+	column StepOrder
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 071a3e77-15b5-57d9-94b9-466347d84ee8
+		summarizeBy: none
+		sourceColumn: StepOrder
+
+		annotation SummarizationSetBy = User
+
+	column Step
+		dataType: string
+		lineageTag: 5c96436e-1ca0-5516-a879-9cf645098b35
+		summarizeBy: none
+		sourceColumn: Step
+		sortByColumn: StepOrder
+
+		annotation SummarizationSetBy = User
+
+	column Items
+		dataType: int64
+		formatString: #,0
+		lineageTag: 934b1706-7438-5451-bf2d-b97b36a194fa
+		summarizeBy: none
+		sourceColumn: Items
+
+		annotation SummarizationSetBy = User
+
+	partition CohortFunnel = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "CohortFunnel.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"StepOrder", Int64.Type}, {"Step", type text}, {"Items", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

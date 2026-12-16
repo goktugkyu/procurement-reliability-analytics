@@ -1,0 +1,5 @@
+expression DataFolder = "C:\path\to\procurement-reliability-analytics\data\powerbi\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: bbe08109-df7a-5489-9fc9-41d5dc218794
+
+	annotation PBI_ResultType = Text
+

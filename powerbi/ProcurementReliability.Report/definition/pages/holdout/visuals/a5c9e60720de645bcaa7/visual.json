@@ -1,0 +1,166 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "a5c9e60720de645bcaa7",
+  "position": {
+    "x": 16,
+    "y": 148,
+    "z": 5000,
+    "height": 300,
+    "width": 500,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "HoldoutPolicy"
+                    }
+                  },
+                  "Property": "Percentile"
+                }
+              },
+              "queryRef": "HoldoutPolicy.Percentile",
+              "nativeQueryRef": "Percentile"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "HoldoutPolicy"
+                    }
+                  },
+                  "Property": "PolicyFamily"
+                }
+              },
+              "queryRef": "HoldoutPolicy.PolicyFamily",
+              "nativeQueryRef": "PolicyFamily"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Mean horizon (days)"
+                }
+              },
+              "queryRef": "_Measures.Mean horizon (days)",
+              "nativeQueryRef": "Mean horizon (days)"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Coverage, received only"
+                }
+              },
+              "queryRef": "_Measures.Coverage, received only",
+              "nativeQueryRef": "Coverage, received only"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Coverage, evaluable"
+                }
+              },
+              "queryRef": "_Measures.Coverage, evaluable",
+              "nativeQueryRef": "Coverage, evaluable"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Share more than 7 days late"
+                }
+              },
+              "queryRef": "_Measures.Share more than 7 days late",
+              "nativeQueryRef": "Share more than 7 days late"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Trade-off: average horizon vs coverage'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Each point = one policy at P50 / P75 / P90 / P95'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

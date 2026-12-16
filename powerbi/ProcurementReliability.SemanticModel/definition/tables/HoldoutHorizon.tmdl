@@ -1,0 +1,58 @@
+table HoldoutHorizon
+	lineageTag: 411ad7b0-b858-5ea3-a367-17d8a0cd7517
+
+	column SpendArea
+		dataType: string
+		lineageTag: d5e47495-a557-50ff-8b19-8672f8bf0b8c
+		summarizeBy: none
+		sourceColumn: SpendArea
+
+		annotation SummarizationSetBy = User
+
+	column Percentile
+		dataType: string
+		lineageTag: 53a4bbd6-cda0-5b3d-9b61-81d71c9914b2
+		summarizeBy: none
+		sourceColumn: Percentile
+
+		annotation SummarizationSetBy = User
+
+	column HorizonDays
+		dataType: double
+		formatString: 0.0
+		lineageTag: f03a8449-0958-5ae2-a939-cf96bb697551
+		summarizeBy: none
+		sourceColumn: HorizonDays
+
+		annotation SummarizationSetBy = User
+
+	column TrainItems
+		dataType: int64
+		formatString: #,0
+		lineageTag: 273f598c-2bef-58e0-ba64-8d9a22e05a28
+		summarizeBy: none
+		sourceColumn: TrainItems
+
+		annotation SummarizationSetBy = User
+
+	column TrainDocuments
+		dataType: int64
+		formatString: #,0
+		lineageTag: 13adde9a-2a4d-5bd1-90d6-57f9a3706f9d
+		summarizeBy: none
+		sourceColumn: TrainDocuments
+
+		annotation SummarizationSetBy = User
+
+	partition HoldoutHorizon = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "HoldoutHorizon.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"SpendArea", type text}, {"Percentile", type text}, {"HorizonDays", type number}, {"TrainItems", Int64.Type}, {"TrainDocuments", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

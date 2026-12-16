@@ -1,0 +1,52 @@
+table DimSpendArea
+	lineageTag: c3f8141b-9dcc-5dd1-b54d-5d4bc9851fb2
+
+	column SpendArea
+		dataType: string
+		lineageTag: 1cdf6b4e-a79e-52f2-bd90-b6c9df039edf
+		summarizeBy: none
+		sourceColumn: SpendArea
+		sortByColumn: SortOrder
+
+		annotation SummarizationSetBy = User
+
+	column IsComparable
+		dataType: boolean
+		lineageTag: ba569745-7c9f-5d7f-b9c3-41b970dd00db
+		summarizeBy: none
+		sourceColumn: IsComparable
+
+		annotation SummarizationSetBy = User
+
+	column LeadTimeItemsAllPeriods
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: c218bb15-b3d3-5ad8-a17d-9b71379fd964
+		summarizeBy: none
+		sourceColumn: LeadTimeItemsAllPeriods
+
+		annotation SummarizationSetBy = User
+
+	column SortOrder
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: c9e8486e-6893-5d02-bcc5-26fdf83f45c0
+		summarizeBy: none
+		sourceColumn: SortOrder
+
+		annotation SummarizationSetBy = User
+
+	partition DimSpendArea = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DimSpendArea.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"SpendArea", type text}, {"IsComparable", type logical}, {"LeadTimeItemsAllPeriods", Int64.Type}, {"SortOrder", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

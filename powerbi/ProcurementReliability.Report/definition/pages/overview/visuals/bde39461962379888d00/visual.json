@@ -1,0 +1,281 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "bde39461962379888d00",
+  "position": {
+    "x": 16,
+    "y": 492,
+    "z": 15000,
+    "height": 220,
+    "width": 852,
+    "tabOrder": 15000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimSpendArea"
+                    }
+                  },
+                  "Property": "SpendArea"
+                }
+              },
+              "queryRef": "DimSpendArea.SpendArea",
+              "nativeQueryRef": "SpendArea"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Lead-time items"
+                }
+              },
+              "queryRef": "_Measures.Lead-time items",
+              "nativeQueryRef": "Lead-time items",
+              "displayName": "Lead-time items"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Lead time P50 (days)"
+                }
+              },
+              "queryRef": "_Measures.Lead time P50 (days)",
+              "nativeQueryRef": "Lead time P50 (days)",
+              "displayName": "P50 (d)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Lead time P90 (days)"
+                }
+              },
+              "queryRef": "_Measures.Lead time P90 (days)",
+              "nativeQueryRef": "Lead time P90 (days)",
+              "displayName": "P90 (d)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Planning spread (days)"
+                }
+              },
+              "queryRef": "_Measures.Planning spread (days)",
+              "nativeQueryRef": "Planning spread (days)",
+              "displayName": "Spread (d)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Received rate"
+                }
+              },
+              "queryRef": "_Measures.Received rate",
+              "nativeQueryRef": "Received rate",
+              "displayName": "Received"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Deleted (no receipt) rate"
+                }
+              },
+              "queryRef": "_Measures.Deleted (no receipt) rate",
+              "nativeQueryRef": "Deleted (no receipt) rate",
+              "displayName": "Deleted"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Open (no receipt) rate"
+                }
+              },
+              "queryRef": "_Measures.Open (no receipt) rate",
+              "nativeQueryRef": "Open (no receipt) rate",
+              "displayName": "Open"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Multi-day receipt posting rate"
+                }
+              },
+              "queryRef": "_Measures.Multi-day receipt posting rate",
+              "nativeQueryRef": "Multi-day receipt posting rate",
+              "displayName": "Multi-day postings"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Qty change before receipt rate"
+                }
+              },
+              "queryRef": "_Measures.Qty change before receipt rate",
+              "nativeQueryRef": "Qty change before receipt rate",
+              "displayName": "Qty change"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Measures"
+                  }
+                },
+                "Property": "Lead-time items"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Spend-area KPIs'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Rates: follow-up cohort (≥ 90 days). Percentiles and posting/change rates: lead-time cohort'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

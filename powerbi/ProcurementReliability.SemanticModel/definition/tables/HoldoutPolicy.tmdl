@@ -1,0 +1,203 @@
+table HoldoutPolicy
+	lineageTag: 7e79f8e7-dd89-57b2-8134-701ad0fd2a9b
+
+	column PolicyRowKey
+		dataType: string
+		lineageTag: 404b9309-b139-5acb-99ad-ad8e0b4f3b01
+		summarizeBy: none
+		sourceColumn: PolicyRowKey
+
+		annotation SummarizationSetBy = User
+
+	column Population
+		dataType: string
+		lineageTag: ee6dbdb9-c5cc-56c6-a7c7-b893df891c57
+		summarizeBy: none
+		sourceColumn: Population
+		sortByColumn: PopulationOrder
+
+		annotation SummarizationSetBy = User
+
+	column TestRetroRule
+		dataType: string
+		lineageTag: 60d4c8e5-949c-5cf4-9936-acc4b4534fe9
+		summarizeBy: none
+		sourceColumn: TestRetroRule
+		sortByColumn: TestRetroRuleOrder
+
+		annotation SummarizationSetBy = User
+
+	column PolicyFamily
+		dataType: string
+		lineageTag: 124588f7-c104-5bb6-8c18-a9d8405df55c
+		summarizeBy: none
+		sourceColumn: PolicyFamily
+
+		annotation SummarizationSetBy = User
+
+	column Percentile
+		dataType: string
+		lineageTag: 7d970683-514f-504f-b38a-3fd173d05017
+		summarizeBy: none
+		sourceColumn: Percentile
+
+		annotation SummarizationSetBy = User
+
+	column Items
+		dataType: int64
+		formatString: #,0
+		lineageTag: f3411110-04bd-5450-aa8c-705872e5e08b
+		summarizeBy: none
+		sourceColumn: Items
+
+		annotation SummarizationSetBy = User
+
+	column Within
+		dataType: int64
+		formatString: #,0
+		lineageTag: 08b1e6f1-aed1-5478-b4c9-f0d9d0f6baf2
+		summarizeBy: none
+		sourceColumn: Within
+
+		annotation SummarizationSetBy = User
+
+	column Beyond
+		dataType: int64
+		formatString: #,0
+		lineageTag: c432ba3a-5f7e-52fa-a478-b22a77a63b10
+		summarizeBy: none
+		sourceColumn: Beyond
+
+		annotation SummarizationSetBy = User
+
+	column NoReceiptLate
+		dataType: int64
+		formatString: #,0
+		lineageTag: 60cf20f4-ff45-5df7-959c-9fe849716175
+		summarizeBy: none
+		sourceColumn: NoReceiptLate
+
+		annotation SummarizationSetBy = User
+
+	column Insufficient
+		dataType: int64
+		formatString: #,0
+		lineageTag: 118c42c7-7ae9-54f1-afc6-2ea8131f30ba
+		summarizeBy: none
+		sourceColumn: Insufficient
+
+		annotation SummarizationSetBy = User
+
+	column DeletedAmbiguous
+		dataType: int64
+		formatString: #,0
+		lineageTag: 33024700-31ce-5ad0-9fa8-f269daffc5e5
+		summarizeBy: none
+		sourceColumn: DeletedAmbiguous
+
+		annotation SummarizationSetBy = User
+
+	column CoverageReceivedOnly
+		dataType: double
+		formatString: 0.0
+		lineageTag: cbf0cfd8-1e9f-51c4-bde7-183e9cf0bb4e
+		summarizeBy: none
+		sourceColumn: CoverageReceivedOnly
+
+		annotation SummarizationSetBy = User
+
+	column CoverageEvaluable
+		dataType: double
+		formatString: 0.0
+		lineageTag: 5d748693-74e7-5e71-9c6c-60223405d4ea
+		summarizeBy: none
+		sourceColumn: CoverageEvaluable
+
+		annotation SummarizationSetBy = User
+
+	column MeanHorizonDays
+		dataType: double
+		formatString: 0.0
+		lineageTag: bdb359c6-6698-5916-b1e5-8a8cf3fa80fd
+		summarizeBy: none
+		sourceColumn: MeanHorizonDays
+
+		annotation SummarizationSetBy = User
+
+	column MeanEarlyDevDays
+		dataType: double
+		formatString: 0.0
+		lineageTag: 2f76792b-ba41-59bd-8296-1ae657b00eb3
+		summarizeBy: none
+		sourceColumn: MeanEarlyDevDays
+
+		annotation SummarizationSetBy = User
+
+	column MeanLateDevDays
+		dataType: double
+		formatString: 0.0
+		lineageTag: 74842aee-2b38-5163-9c78-da03d5c0eb22
+		summarizeBy: none
+		sourceColumn: MeanLateDevDays
+
+		annotation SummarizationSetBy = User
+
+	column ShareLateOver7d
+		dataType: double
+		formatString: 0.0
+		lineageTag: 166fee5d-4feb-546e-b947-8eb5ee6556ce
+		summarizeBy: none
+		sourceColumn: ShareLateOver7d
+
+		annotation SummarizationSetBy = User
+
+	column UnresolvedLateLowerBoundDays
+		dataType: double
+		formatString: 0.0
+		lineageTag: c58413dc-92de-5005-8219-052eda7cffde
+		summarizeBy: none
+		sourceColumn: UnresolvedLateLowerBoundDays
+
+		annotation SummarizationSetBy = User
+
+	column PercentileValue
+		dataType: double
+		formatString: 0.0
+		lineageTag: e0b4cbfc-080f-54fa-b232-fe7f1accb487
+		summarizeBy: none
+		sourceColumn: PercentileValue
+
+		annotation SummarizationSetBy = User
+
+	column PopulationOrder
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 22d8368e-4189-5b8f-be1d-3b80dcc29915
+		summarizeBy: none
+		sourceColumn: PopulationOrder
+
+		annotation SummarizationSetBy = User
+
+	column TestRetroRuleOrder
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 5441ee8d-982f-5126-8502-59a4db02defa
+		summarizeBy: none
+		sourceColumn: TestRetroRuleOrder
+
+		annotation SummarizationSetBy = User
+
+	partition HoldoutPolicy = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "HoldoutPolicy.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"PolicyRowKey", type text}, {"Population", type text}, {"TestRetroRule", type text}, {"PolicyFamily", type text}, {"Percentile", type text}, {"Items", Int64.Type}, {"Within", Int64.Type}, {"Beyond", Int64.Type}, {"NoReceiptLate", Int64.Type}, {"Insufficient", Int64.Type}, {"DeletedAmbiguous", Int64.Type}, {"CoverageReceivedOnly", type number}, {"CoverageEvaluable", type number}, {"MeanHorizonDays", type number}, {"MeanEarlyDevDays", type number}, {"MeanLateDevDays", type number}, {"ShareLateOver7d", type number}, {"UnresolvedLateLowerBoundDays", type number}, {"PercentileValue", type number}, {"PopulationOrder", Int64.Type}, {"TestRetroRuleOrder", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

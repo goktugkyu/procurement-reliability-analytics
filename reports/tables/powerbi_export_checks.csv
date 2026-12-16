@@ -1,0 +1,49 @@
+check,passed,detail
+FactItem: grain ['ItemKey'] unique,True,"220,186 rows, 0 duplicates"
+DimSpendArea: grain ['SpendArea'] unique,True,"19 rows, 0 duplicates"
+DimVendor: grain ['VendorID'] unique,True,"1,376 rows, 0 duplicates"
+DimDate: grain ['Date'] unique,True,"382 rows, 0 duplicates"
+VendorCell: grain ['CellKey'] unique,True,"460 rows, 0 duplicates"
+"VendorCell: grain ['SpendArea', 'VendorID'] unique",True,"460 rows, 0 duplicates"
+"HoldoutPolicy: grain ['Population', 'TestRetroRule', 'PolicyFamily', 'Percentile'] unique",True,"32 rows, 0 duplicates"
+HoldoutCategoryP90: grain ['SpendArea'] unique,True,"15 rows, 0 duplicates"
+"HoldoutHorizon: grain ['SpendArea', 'Percentile'] unique",True,"60 rows, 0 duplicates"
+RefCategoryKPI: grain ['SpendArea'] unique,True,"19 rows, 0 duplicates"
+RankingMethod: grain ['RankingKey'] unique,True,"4 rows, 0 duplicates"
+"FactItem: no missing values in ['ItemKey', 'PODocument', 'VendorID', 'SpendArea', 'SubSpendArea', 'POCreatedDate', 'ReceiptStatus', 'RecordedValueEUR']",True,0 missing
+DimSpendArea: no missing values in ['SpendArea'],True,0 missing
+DimVendor: no missing values in ['VendorID'],True,0 missing
+DimDate: no missing values in ['Date'],True,0 missing
+"VendorCell: no missing values in ['CellKey', 'SpendArea', 'VendorID', 'ExcessHorizon', 'Profile']",True,0 missing
+FactItem -> DimSpendArea: every SpendArea exists in dimension,True,0 orphan keys
+FactItem -> DimVendor: every VendorID exists in dimension,True,0 orphan keys
+FactItem -> DimDate: every POCreatedDate exists in dimension,True,0 orphan keys
+VendorCell -> DimSpendArea: every SpendArea exists in dimension,True,0 orphan keys
+VendorCell -> DimVendor: every VendorID exists in dimension,True,0 orphan keys
+HoldoutCategoryP90 -> DimSpendArea: every SpendArea exists in dimension,True,0 orphan keys
+HoldoutHorizon -> DimSpendArea: every SpendArea exists in dimension,True,0 orphan keys
+RefCategoryKPI -> DimSpendArea: every SpendArea exists in dimension,True,0 orphan keys
+FactItem: LeadTimeDays present iff received,True,0 vs 0
+FactItem: no lead time missing in lead-time cohort,True,0 vs 0
+FactItem rows = Standard items,True,220186 vs 220186
+Lead-time cohort = sum of category lead-time items,True,171983 vs 171983
+Follow-up cohort = sum of category follow-up items,True,182524 vs 182524
+Lead-time cohort is a subset of follow-up cohort,True,0 vs 0
+Funnel is non-increasing,True,True vs True
+Funnel lead-time step = FactItem lead-time cohort,True,171983 vs 171983
+"VendorCell rows (>= 30 items, >= 10 POs)",True,460 vs 460
+VendorCell primary cells,True,419 vs 419
+VendorCell benchmark-adequate primary cells,True,417 vs 417
+VendorCell candidates,True,86 vs 86
+"VendorCell: GlobalRankHorizonXItems set for candidates only, starting at 1",True,range 1-86
+"VendorCell: GlobalRankValueDays set for candidates only, starting at 1",True,range 1-86
+"VendorCell: GlobalRankExcessHorizon set for candidates only, starting at 1",True,range 1-86
+"VendorCell: GlobalRankExcessSpread set for candidates only, starting at 1",True,range 1-86
+VendorCell: every candidate has both robustness statuses,True,0 vs 0
+HoldoutPolicy rows (2 populations x 2 retro rules x 2 families x 4 percentiles),True,32 vs 32
+Category P50 from exported rows = validated KPI table,True,max abs difference 7.11e-15; 0 missing-value position mismatches; 0 missing on both sides
+Category P75 from exported rows = validated KPI table,True,max abs difference 3.55e-15; 0 missing-value position mismatches; 0 missing on both sides
+Category P90 from exported rows = validated KPI table,True,max abs difference 3.55e-15; 0 missing-value position mismatches; 0 missing on both sides
+Category P95 from exported rows = validated KPI table,True,max abs difference 3.55e-15; 0 missing-value position mismatches; 0 missing on both sides
+Category received rate from exported rows = validated KPI table,True,max abs difference 1.11e-16; 0 missing-value position mismatches; 0 missing on both sides
+Vendor-cell P90 from exported rows = bootstrap table point estimate,True,max abs difference 1.42e-14; 0 missing-value position mismatches; 0 missing on both sides

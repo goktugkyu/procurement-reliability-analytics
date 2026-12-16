@@ -1,0 +1,51 @@
+table RankingMethod
+	lineageTag: 2af58953-3990-59be-b5f0-fafec04f9913
+
+	column RankingKey
+		dataType: string
+		isHidden
+		lineageTag: cdc14789-293d-5b05-a246-7db284155e00
+		summarizeBy: none
+		sourceColumn: RankingKey
+
+		annotation SummarizationSetBy = User
+
+	column RankingMethod
+		dataType: string
+		lineageTag: c5aa7701-e9a4-5cc7-9410-40245f8a17d5
+		summarizeBy: none
+		sourceColumn: RankingMethod
+		sortByColumn: SortOrder
+
+		annotation SummarizationSetBy = User
+
+	column Description
+		dataType: string
+		lineageTag: 881feb26-f981-5bac-a14d-af668f3e02fd
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = User
+
+	column SortOrder
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: e8626c04-6539-5740-8dab-b4e40a3e65a6
+		summarizeBy: none
+		sourceColumn: SortOrder
+
+		annotation SummarizationSetBy = User
+
+	partition RankingMethod = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "RankingMethod.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"RankingKey", type text}, {"RankingMethod", type text}, {"Description", type text}, {"SortOrder", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,370 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "845024dddd81fe507ea6",
+  "position": {
+    "x": 444,
+    "y": 234,
+    "z": 12000,
+    "height": 478,
+    "width": 820,
+    "tabOrder": 12000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Global rank (selected method)"
+                }
+              },
+              "queryRef": "_Measures.Global rank (selected method)",
+              "nativeQueryRef": "Global rank (selected method)",
+              "displayName": "Global rank"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "VendorCell"
+                    }
+                  },
+                  "Property": "SpendArea"
+                }
+              },
+              "queryRef": "VendorCell.SpendArea",
+              "nativeQueryRef": "SpendArea",
+              "displayName": "Spend area"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "VendorCell"
+                    }
+                  },
+                  "Property": "VendorID"
+                }
+              },
+              "queryRef": "VendorCell.VendorID",
+              "nativeQueryRef": "VendorID",
+              "displayName": "Vendor"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Cell items"
+                }
+              },
+              "queryRef": "_Measures.Cell items",
+              "nativeQueryRef": "Cell items",
+              "displayName": "Items"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Excess horizon (days)"
+                }
+              },
+              "queryRef": "_Measures.Excess horizon (days)",
+              "nativeQueryRef": "Excess horizon (days)",
+              "displayName": "Excess P90 (d)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Excess horizon 95% CI"
+                }
+              },
+              "queryRef": "_Measures.Excess horizon 95% CI",
+              "nativeQueryRef": "Excess horizon 95% CI",
+              "displayName": "95% CI"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "VendorCell"
+                    }
+                  },
+                  "Property": "Profile"
+                }
+              },
+              "queryRef": "VendorCell.Profile",
+              "nativeQueryRef": "Profile",
+              "displayName": "Profile"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Sub-spend excess horizon (days)"
+                }
+              },
+              "queryRef": "_Measures.Sub-spend excess horizon (days)",
+              "nativeQueryRef": "Sub-spend excess horizon (days)",
+              "displayName": "Sub-spend excess (d)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "VendorCell"
+                    }
+                  },
+                  "Property": "SubSpendStatus"
+                }
+              },
+              "queryRef": "VendorCell.SubSpendStatus",
+              "nativeQueryRef": "SubSpendStatus",
+              "displayName": "Sub-spend status"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Equal-PO excess horizon (days)"
+                }
+              },
+              "queryRef": "_Measures.Equal-PO excess horizon (days)",
+              "nativeQueryRef": "Equal-PO excess horizon (days)",
+              "displayName": "Equal-PO excess (d)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "VendorCell"
+                    }
+                  },
+                  "Property": "DocWeightStatus"
+                }
+              },
+              "queryRef": "VendorCell.DocWeightStatus",
+              "nativeQueryRef": "DocWeightStatus",
+              "displayName": "Equal-PO status"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Cell recorded value (EUR)"
+                }
+              },
+              "queryRef": "_Measures.Cell recorded value (EUR)",
+              "nativeQueryRef": "Cell recorded value (EUR)",
+              "displayName": "Recorded value (EUR)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Measures"
+                  }
+                },
+                "Property": "Global rank (selected method)"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Investigation candidates (longer-horizon flag, adequate benchmark)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Sorted by the selected ranking method; recorded value is a prioritisation weight, not a loss'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "fc",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "VendorCell"
+              }
+            },
+            "Property": "IsCandidate"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "t",
+              "Entity": "VendorCell",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "t"
+                          }
+                        },
+                        "Property": "IsCandidate"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ]
+  }
+}

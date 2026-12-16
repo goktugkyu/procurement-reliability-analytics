@@ -1,0 +1,32 @@
+relationship 254f2680-0ac1-55f9-b159-5613b6900b62
+	fromColumn: FactItem.SpendArea
+	toColumn: DimSpendArea.SpendArea
+
+relationship e916944a-a269-5679-bf56-e52fec9e4402
+	fromColumn: FactItem.VendorID
+	toColumn: DimVendor.VendorID
+
+relationship 847ab814-7edb-5ea8-810a-9e6120513965
+	fromColumn: FactItem.POCreatedDate
+	toColumn: DimDate.Date
+
+relationship e9a99780-72de-5f25-9f55-e22b31e91807
+	fromColumn: VendorCell.SpendArea
+	toColumn: DimSpendArea.SpendArea
+
+relationship c780d06c-7bce-58da-aa9e-093454b3e0b3
+	fromColumn: VendorCell.VendorID
+	toColumn: DimVendor.VendorID
+
+relationship ae976d08-4c5b-5d74-832a-aa98bd8ab61a
+	fromColumn: HoldoutCategoryP90.SpendArea
+	toColumn: DimSpendArea.SpendArea
+
+relationship aee7e558-0e6f-5bcc-ba63-31912ff7b8e0
+	fromColumn: HoldoutHorizon.SpendArea
+	toColumn: DimSpendArea.SpendArea
+
+relationship 1b72ca82-2897-5381-9726-25ed9212a321
+	fromColumn: RefCategoryKPI.SpendArea
+	toColumn: DimSpendArea.SpendArea
+

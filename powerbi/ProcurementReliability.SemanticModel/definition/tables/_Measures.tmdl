@@ -1,0 +1,388 @@
+table _Measures
+	lineageTag: 898bf702-7843-504b-9e4c-fbdffc95f783
+
+	/// Standard items with at least 90 days potential follow-up (denominator of all receipt-status rates).
+	measure 'Follow-up items' = CALCULATE ( COUNTROWS ( FactItem ), FactItem[InFollowUpCohort] = TRUE () )
+		formatString: #,0
+		displayFolder: 1 Descriptive (dynamic)
+		lineageTag: 26aabd3d-8493-5640-a87d-122c37f3382c
+
+	/// Primary lead-time cohort: follow-up cohort, valid receipt, not a retroactive candidate.
+	measure 'Lead-time items' = CALCULATE ( COUNTROWS ( FactItem ), FactItem[InLeadTimeCohort] = TRUE () )
+		formatString: #,0
+		displayFolder: 1 Descriptive (dynamic)
+		lineageTag: d049a6e3-b96e-582e-a92d-e7f7ca12d1e5
+
+	/// Distinct purchase documents in the lead-time cohort.
+	measure 'Lead-time POs' = CALCULATE ( DISTINCTCOUNT ( FactItem[PODocument] ), FactItem[InLeadTimeCohort] = TRUE () )
+		formatString: #,0
+		displayFolder: 1 Descriptive (dynamic)
+		lineageTag: 3f24619e-3588-5be9-82d0-03a24912fd7a
+
+	/// D12 guard: percentiles are shown only with at least 30 items and 20 purchase documents.
+	measure 'Sample adequate' = [Lead-time items] >= 30 && [Lead-time POs] >= 20
+		displayFolder: 1 Descriptive (dynamic)
+		lineageTag: da6c7fa0-eb65-5509-872d-c4c2ae74be58
+
+	measure 'Sample note' = IF ( [Lead-time items] = 0, "No lead-time items in the current filter", IF ( [Sample adequate], FORMAT ( [Lead-time items], "#,0" ) & " items · " & FORMAT ( [Lead-time POs], "#,0" ) & " POs", "Percentiles hidden (< 30 items or < 20 POs)" ) )
+		displayFolder: 1 Descriptive (dynamic)
+		lineageTag: 95316418-3d89-5630-af3c-c3ea24cb9347
+
+	/// Median order-to-first-valid-receipt time, type 7 percentile (PERCENTILE.INC), BLANK below the sample rule.
+	measure 'Lead time P50 (days)' = IF ( [Sample adequate], CALCULATE ( PERCENTILE.INC ( FactItem[LeadTimeDays], 0.5 ), FactItem[InLeadTimeCohort] = TRUE () ) )
+		formatString: 0.0
+		displayFolder: 1 Descriptive (dynamic)
+		lineageTag: bde6640a-619f-50c5-a2e4-e968fe4a9acb
+
+	measure 'Lead time P75 (days)' = IF ( [Sample adequate], CALCULATE ( PERCENTILE.INC ( FactItem[LeadTimeDays], 0.75 ), FactItem[InLeadTimeCohort] = TRUE () ) )
+		formatString: 0.0
+		displayFolder: 1 Descriptive (dynamic)
+		lineageTag: bcdbfd29-21cf-5075-8b9a-1948611ff28c
+
+	/// Planning horizon: 90th percentile of lead time.
+	measure 'Lead time P90 (days)' = IF ( [Sample adequate], CALCULATE ( PERCENTILE.INC ( FactItem[LeadTimeDays], 0.9 ), FactItem[InLeadTimeCohort] = TRUE () ) )
+		formatString: 0.0
+		displayFolder: 1 Descriptive (dynamic)
+		lineageTag: 75e6d9a4-7f70-5016-a2ff-a2447ad009f7
+
+	measure 'Lead time P95 (days)' = IF ( [Sample adequate], CALCULATE ( PERCENTILE.INC ( FactItem[LeadTimeDays], 0.95 ), FactItem[InLeadTimeCohort] = TRUE () ) )
+		formatString: 0.0
+		displayFolder: 1 Descriptive (dynamic)
+		lineageTag: b7a8f309-59d4-5574-a2bf-e4375c059c1a
+
+	/// P90 minus P50; BLANK below the sample rule.
+	measure 'Planning spread (days)' = IF ( [Sample adequate], [Lead time P90 (days)] - [Lead time P50 (days)] )
+		formatString: 0.0
+		displayFolder: 1 Descriptive (dynamic)
+		lineageTag: 6993c02a-006c-51e4-9e27-52a7b32ca2ff
+
+	/// Share of follow-up-cohort items with a valid recorded receipt.
+	measure 'Received rate' = DIVIDE ( CALCULATE ( COUNTROWS ( FactItem ), FactItem[InFollowUpCohort] = TRUE (), FactItem[ReceiptStatus] = "received" ), [Follow-up items] )
+		formatString: 0.0%
+		displayFolder: 1 Descriptive (dynamic)
+		lineageTag: 90848979-167e-5a43-90c5-841d751cfcdf
+
+	measure 'Deleted (no receipt) rate' = DIVIDE ( CALCULATE ( COUNTROWS ( FactItem ), FactItem[InFollowUpCohort] = TRUE (), FactItem[ReceiptStatus] = "deleted_no_receipt" ), [Follow-up items] )
+		formatString: 0.0%
+		displayFolder: 1 Descriptive (dynamic)
+		lineageTag: 7a1124ca-ab6a-5687-a9d5-03ab7af7c9d9
+
+	/// May reflect a missed receipt booking rather than goods not delivered.
+	measure 'Open (no receipt) rate' = DIVIDE ( CALCULATE ( COUNTROWS ( FactItem ), FactItem[InFollowUpCohort] = TRUE (), FactItem[ReceiptStatus] = "open_no_receipt" ), [Follow-up items] )
+		formatString: 0.0%
+		displayFolder: 1 Descriptive (dynamic)
+		lineageTag: c89fc9a3-6b14-5a5d-95cf-8d75688e73b0
+
+	/// Recording anomaly: a receipt cancellation without any recorded receipt (D17).
+	measure 'Cancel-without-receipt rate' = DIVIDE ( CALCULATE ( COUNTROWS ( FactItem ), FactItem[InFollowUpCohort] = TRUE (), FactItem[ReceiptStatus] = "cancel_without_receipt" ), [Follow-up items] )
+		formatString: 0.0%
+		displayFolder: 1 Descriptive (dynamic)
+		lineageTag: 5ec3211b-9dfc-532c-9d24-e369bbaee5d1
+
+	measure 'Receipt-cancelled rate' = DIVIDE ( CALCULATE ( COUNTROWS ( FactItem ), FactItem[InFollowUpCohort] = TRUE (), FactItem[ReceiptStatus] = "receipt_cancelled" ), [Follow-up items] )
+		formatString: 0.0%
+		displayFolder: 1 Descriptive (dynamic)
+		lineageTag: 924747ce-fcf4-5ea8-8a52-eaba56cbe9a7
+
+	/// Heuristic (vendor invoice dated more than 7 days before the PO); not proof of after-the-fact ordering.
+	measure 'Retroactive candidate rate' = DIVIDE ( CALCULATE ( COUNTROWS ( FactItem ), FactItem[InFollowUpCohort] = TRUE (), FactItem[RetroCandidate] = TRUE () ), [Follow-up items] )
+		formatString: 0.0%
+		displayFolder: 1 Descriptive (dynamic)
+		lineageTag: e8144395-d1b1-5beb-b8da-fd3e19ed5ced
+
+	/// Valid receipt postings spanning more than 24 h: a recording pattern, not proof of partial delivery.
+	measure 'Multi-day receipt posting rate' = DIVIDE ( CALCULATE ( COUNTROWS ( FactItem ), FactItem[InLeadTimeCohort] = TRUE (), FactItem[MultiDayReceiptPosting] = TRUE () ), [Lead-time items] )
+		formatString: 0.0%
+		displayFolder: 1 Descriptive (dynamic)
+		lineageTag: 6fdb5b51-0818-540c-b91d-bccf98dfdf44
+
+	measure 'Price change before receipt rate' = DIVIDE ( CALCULATE ( COUNTROWS ( FactItem ), FactItem[InLeadTimeCohort] = TRUE (), FactItem[PriceChangeBeforeReceipt] = TRUE () ), [Lead-time items] )
+		formatString: 0.0%
+		displayFolder: 1 Descriptive (dynamic)
+		lineageTag: a4b2b2d7-7bc4-5f36-be40-6aedfc7a758d
+
+	measure 'Qty change before receipt rate' = DIVIDE ( CALCULATE ( COUNTROWS ( FactItem ), FactItem[InLeadTimeCohort] = TRUE (), FactItem[QtyChangeBeforeReceipt] = TRUE () ), [Lead-time items] )
+		formatString: 0.0%
+		displayFolder: 1 Descriptive (dynamic)
+		lineageTag: c4348efe-aa60-5401-a4e3-a79b6b9aac94
+
+	/// Item value at PO creation; a prioritisation weight, not spend or loss.
+	measure 'Recorded value (EUR)' = CALCULATE ( SUM ( FactItem[RecordedValueEUR] ), FactItem[InLeadTimeCohort] = TRUE () )
+		formatString: #,0
+		displayFolder: 1 Descriptive (dynamic)
+		lineageTag: e6287343-3a0c-57ca-858f-814c52f90bb3
+
+	/// Vendor x spend-area cells with >= 30 items, >= 20 POs and an adequate leave-one-out benchmark (417).
+	measure 'Benchmark-adequate cells' = CALCULATE ( COUNTROWS ( VendorCell ), VendorCell[QualifiesPrimary] = TRUE (), VendorCell[BenchmarkOK] = TRUE () )
+		formatString: #,0
+		displayFolder: 2 Supplier statistics (precomputed)
+		lineageTag: e13bc098-7291-50fe-8809-d0a659a6431a
+
+	/// Excess median 95% interval above 0. Exploratory flag.
+	measure 'Cells flagged slower' = CALCULATE ( [Benchmark-adequate cells], VendorCell[FlagSlower] = TRUE () )
+		formatString: #,0
+		displayFolder: 2 Supplier statistics (precomputed)
+		lineageTag: 3778f357-cdf5-5d83-b806-909604e73748
+
+	measure 'Cells flagged faster' = CALCULATE ( [Benchmark-adequate cells], VendorCell[FlagFaster] = TRUE () )
+		formatString: #,0
+		displayFolder: 2 Supplier statistics (precomputed)
+		lineageTag: 3976bb1a-e407-5a2b-a567-ac6b90b20af8
+
+	measure 'Cells flagged longer horizon' = CALCULATE ( [Benchmark-adequate cells], VendorCell[FlagHorizon] = TRUE () )
+		formatString: #,0
+		displayFolder: 2 Supplier statistics (precomputed)
+		lineageTag: a0a4668f-68b8-55fb-91a4-b9d743a0be2d
+
+	measure 'Cells flagged wider spread' = CALCULATE ( [Benchmark-adequate cells], VendorCell[FlagWiderSpread] = TRUE () )
+		formatString: #,0
+		displayFolder: 2 Supplier statistics (precomputed)
+		lineageTag: 7d9406ba-6a93-5c62-bee8-4cbfcbbe2e35
+
+	/// 2.5% of cells: one-sided flags expected if no vendor differed and intervals were exactly calibrated. Not an estimate of false discoveries.
+	measure 'Illustrative global-null count' = [Benchmark-adequate cells] * 0.025
+		formatString: 0.0
+		displayFolder: 2 Supplier statistics (precomputed)
+		lineageTag: 04988e06-275f-5440-92f2-449ab7db6963
+
+	measure 'Investigation candidates' = CALCULATE ( COUNTROWS ( VendorCell ), VendorCell[IsCandidate] = TRUE () )
+		formatString: #,0
+		displayFolder: 2 Supplier statistics (precomputed)
+		lineageTag: 0abea4ca-ecb8-5c2e-8940-ed89e809470c
+
+	/// Guard: cell-level values are shown only when exactly one vendor cell is in context.
+	measure 'One cell in context' = HASONEVALUE ( VendorCell[CellKey] )
+		displayFolder: 2 Supplier statistics (precomputed)
+		lineageTag: d9715714-3436-567e-8e4c-6e4522d06b29
+
+	measure 'Cell items' = IF ( [One cell in context], SELECTEDVALUE ( VendorCell[Items] ) )
+		formatString: #,0
+		displayFolder: 2 Supplier statistics (precomputed)
+		lineageTag: 64f0f630-393c-516e-a49e-20e02d4501aa
+
+	measure 'Cell POs' = IF ( [One cell in context], SELECTEDVALUE ( VendorCell[Documents] ) )
+		formatString: #,0
+		displayFolder: 2 Supplier statistics (precomputed)
+		lineageTag: 75fb1f46-86df-5baa-9a02-ce215c0cdad4
+
+	measure 'Cell recorded value (EUR)' = IF ( [One cell in context], SELECTEDVALUE ( VendorCell[RecordedValueEUR] ) )
+		formatString: #,0
+		displayFolder: 2 Supplier statistics (precomputed)
+		lineageTag: 730002e9-9726-5433-a2a6-1e47140840e4
+
+	measure 'Cell vendor P90 (days)' = IF ( [One cell in context], SELECTEDVALUE ( VendorCell[VendorP90] ) )
+		formatString: 0.0
+		displayFolder: 2 Supplier statistics (precomputed)
+		lineageTag: c1c5b7f7-633e-5c4e-a6fa-ffbf1aa78eb9
+
+	measure 'Cell peer P90 (days)' = IF ( [One cell in context], SELECTEDVALUE ( VendorCell[PeerP90] ) )
+		formatString: 0.0
+		displayFolder: 2 Supplier statistics (precomputed)
+		lineageTag: 075efeb7-d186-5a77-9e4d-5d8c732f6766
+
+	/// Vendor P50 minus leave-one-out peer P50.
+	measure 'Excess median (days)' = IF ( [One cell in context], SELECTEDVALUE ( VendorCell[ExcessMedian] ) )
+		formatString: 0.0
+		displayFolder: 2 Supplier statistics (precomputed)
+		lineageTag: 4e4172e6-4b49-544c-b079-18243bb545a7
+
+	/// Vendor P90 minus leave-one-out peer P90.
+	measure 'Excess horizon (days)' = IF ( [One cell in context], SELECTEDVALUE ( VendorCell[ExcessHorizon] ) )
+		formatString: 0.0
+		displayFolder: 2 Supplier statistics (precomputed)
+		lineageTag: 343c3686-32e0-585e-867f-307399349bc9
+
+	/// Vendor (P90-P50) minus peer (P90-P50).
+	measure 'Excess spread (days)' = IF ( [One cell in context], SELECTEDVALUE ( VendorCell[ExcessSpread] ) )
+		formatString: 0.0
+		displayFolder: 2 Supplier statistics (precomputed)
+		lineageTag: 06a054fd-7b3d-54e1-8584-693ecf6b87bf
+
+	/// Document-level bootstrap percentile interval (1,000 resamples).
+	measure 'Excess horizon 95% CI' = IF ( [One cell in context], FORMAT ( SELECTEDVALUE ( VendorCell[ExcessHorizonLo] ), "0.0" ) & " to " & FORMAT ( SELECTEDVALUE ( VendorCell[ExcessHorizonHi] ), "0.0" ) )
+		displayFolder: 2 Supplier statistics (precomputed)
+		lineageTag: 8395c960-a245-594e-9a25-7e8fea3d2c02
+
+	/// Excess P90 within the vendor's main sub-spend area.
+	measure 'Sub-spend excess horizon (days)' = IF ( [One cell in context], SELECTEDVALUE ( VendorCell[SubSpendExcessHorizon] ) )
+		formatString: 0.0
+		displayFolder: 2 Supplier statistics (precomputed)
+		lineageTag: 2eed5844-f75e-5f2b-8fad-50b6a331cafe
+
+	measure 'Sub-spend 95% CI' = IF ( [One cell in context] && NOT ISBLANK ( SELECTEDVALUE ( VendorCell[SubSpendExcessHorizonLo] ) ), FORMAT ( SELECTEDVALUE ( VendorCell[SubSpendExcessHorizonLo] ), "0.0" ) & " to " & FORMAT ( SELECTEDVALUE ( VendorCell[SubSpendExcessHorizonHi] ), "0.0" ) )
+		displayFolder: 2 Supplier statistics (precomputed)
+		lineageTag: 2bae49fc-c0e1-507e-8809-8c1c1c081289
+
+	/// Inverse-CDF P90 with each PO weighted once; weighting sensitivity, not a causal effect.
+	measure 'Equal-PO excess horizon (days)' = IF ( [One cell in context], SELECTEDVALUE ( VendorCell[ExcessHorizonDocWeighted] ) )
+		formatString: 0.0
+		displayFolder: 2 Supplier statistics (precomputed)
+		lineageTag: e804967a-4f0c-5762-a2f2-3e095f9697db
+
+	measure 'Selected ranking method' = SELECTEDVALUE ( RankingMethod[RankingMethod], "Excess horizon × items (default)" )
+		displayFolder: 2 Supplier statistics (precomputed)
+		lineageTag: db2d0205-f803-581f-b40e-e66674ebd928
+
+	/// Precomputed rank among all 86 candidates; filters hide rows but never re-rank.
+	measure 'Global rank (selected method)' = VAR m = SELECTEDVALUE ( RankingMethod[RankingKey], "horizon_x_items" ) RETURN IF ( [One cell in context], SWITCH ( m, "horizon_x_items", SELECTEDVALUE ( VendorCell[GlobalRankHorizonXItems] ), "value_days", SELECTEDVALUE ( VendorCell[GlobalRankValueDays] ), "horizon", SELECTEDVALUE ( VendorCell[GlobalRankExcessHorizon] ), "spread", SELECTEDVALUE ( VendorCell[GlobalRankExcessSpread] ) ) )
+		formatString: 0
+		displayFolder: 2 Supplier statistics (precomputed)
+		lineageTag: 5aa3d63b-99a6-57b0-9fea-1b3a4e73c0f5
+
+	measure 'Holdout test lines' = IF ( COUNTROWS ( HoldoutPolicy ) = 1, SELECTEDVALUE ( HoldoutPolicy[Items] ) )
+		formatString: #,0
+		displayFolder: 3 Holdout (precomputed)
+		lineageTag: d290b2a8-71ad-5346-84be-19d31f2a8e57
+
+	/// within / (within + beyond).
+	measure 'Coverage, received only' = IF ( COUNTROWS ( HoldoutPolicy ) = 1, SELECTEDVALUE ( HoldoutPolicy[CoverageReceivedOnly] ) )
+		formatString: 0.0%
+		displayFolder: 3 Holdout (precomputed)
+		lineageTag: 97efb37c-f867-5b16-84ee-a353e89dbfa7
+
+	/// within / (within + beyond + no receipt despite follow-up beyond the horizon).
+	measure 'Coverage, evaluable' = IF ( COUNTROWS ( HoldoutPolicy ) = 1, SELECTEDVALUE ( HoldoutPolicy[CoverageEvaluable] ) )
+		formatString: 0.0%
+		displayFolder: 3 Holdout (precomputed)
+		lineageTag: a37a48e6-c151-5504-9e42-0a27131cbd89
+
+	measure 'Mean horizon (days)' = IF ( COUNTROWS ( HoldoutPolicy ) = 1, SELECTEDVALUE ( HoldoutPolicy[MeanHorizonDays] ) )
+		formatString: 0.0
+		displayFolder: 3 Holdout (precomputed)
+		lineageTag: 5a1f8866-f5bd-5bb9-8596-3fb23299e26d
+
+	/// Common population only. Deviation from a hypothetical target, not inventory or cost.
+	measure 'Mean early deviation (days)' = IF ( COUNTROWS ( HoldoutPolicy ) = 1, SELECTEDVALUE ( HoldoutPolicy[MeanEarlyDevDays] ) )
+		formatString: 0.0
+		displayFolder: 3 Holdout (precomputed)
+		lineageTag: 67b37ceb-1b2f-50ef-a7eb-97ed547a670d
+
+	/// Common population only.
+	measure 'Mean late deviation (days)' = IF ( COUNTROWS ( HoldoutPolicy ) = 1, SELECTEDVALUE ( HoldoutPolicy[MeanLateDevDays] ) )
+		formatString: 0.0
+		displayFolder: 3 Holdout (precomputed)
+		lineageTag: 80ff15ef-6f69-5d76-95dc-c46854c1ba05
+
+	/// Common population only.
+	measure 'Share more than 7 days late' = IF ( COUNTROWS ( HoldoutPolicy ) = 1, SELECTEDVALUE ( HoldoutPolicy[ShareLateOver7d] ) )
+		formatString: 0.0%
+		displayFolder: 3 Holdout (precomputed)
+		lineageTag: 8fa2e15f-a862-5f2b-a797-2b52fae9be6b
+
+	/// Mean of follow-up minus horizon for lines never received; a lower bound, true lateness unknown.
+	measure 'Unresolved lateness lower bound (days)' = IF ( COUNTROWS ( HoldoutPolicy ) = 1, SELECTEDVALUE ( HoldoutPolicy[UnresolvedLateLowerBoundDays] ) )
+		formatString: 0.0
+		displayFolder: 3 Holdout (precomputed)
+		lineageTag: f4560901-0e4e-505d-8484-c21ee65e15c5
+
+	measure 'Holdout selection' = IF ( HASONEVALUE ( HoldoutPolicy[Population] ) && HASONEVALUE ( HoldoutPolicy[TestRetroRule] ), SELECTEDVALUE ( HoldoutPolicy[Population] ) & "  ·  " & SELECTEDVALUE ( HoldoutPolicy[TestRetroRule] ), "Select one population and one retro rule" )
+		displayFolder: 3 Holdout (precomputed)
+		lineageTag: a62d94c9-1ca6-5a03-80ed-d1db0abe0f2c
+
+	/// Category P90 policy, all evaluable test lines, retroactive candidates excluded. Not the common population and not affected by the population or retro-rule slicers.
+	measure 'Category P90 test lines' = IF ( COUNTROWS ( HoldoutCategoryP90 ) = 1, SELECTEDVALUE ( HoldoutCategoryP90[TestLines] ) )
+		formatString: #,0
+		displayFolder: 3 Holdout (precomputed)
+		lineageTag: 9522fe4f-63d9-59a2-8e4b-df97c5ed257f
+
+	/// Category P90 policy, all evaluable test lines, retroactive candidates excluded. Not the common population and not affected by the population or retro-rule slicers.
+	measure 'Training P90 (days)' = IF ( COUNTROWS ( HoldoutCategoryP90 ) = 1, SELECTEDVALUE ( HoldoutCategoryP90[TrainP90Days] ) )
+		formatString: 0.0
+		displayFolder: 3 Holdout (precomputed)
+		lineageTag: acb96ed1-9dbf-56a2-b105-578e767c7218
+
+	/// Category P90 policy, all evaluable test lines, retroactive candidates excluded. Not the common population and not affected by the population or retro-rule slicers.
+	measure 'Category P90 coverage, received only' = IF ( COUNTROWS ( HoldoutCategoryP90 ) = 1, SELECTEDVALUE ( HoldoutCategoryP90[CoverageReceivedOnly] ) )
+		formatString: 0.0%
+		displayFolder: 3 Holdout (precomputed)
+		lineageTag: 5b7e1358-9983-5be7-9c98-9081819ad521
+
+	/// Category P90 policy, all evaluable test lines, retroactive candidates excluded. Not the common population and not affected by the population or retro-rule slicers.
+	measure 'Category P90 coverage, evaluable' = IF ( COUNTROWS ( HoldoutCategoryP90 ) = 1, SELECTEDVALUE ( HoldoutCategoryP90[CoverageEvaluable] ) )
+		formatString: 0.0%
+		displayFolder: 3 Holdout (precomputed)
+		lineageTag: d118b907-13b7-5a8c-b4ae-e5db2c1281ad
+
+	measure 'Ref P50 (Python)' = IF ( COUNTROWS ( RefCategoryKPI ) = 1, SELECTEDVALUE ( RefCategoryKPI[P50] ) )
+		formatString: 0.000
+		displayFolder: 9 Validation
+		lineageTag: 6dd88854-4dcd-5625-8794-cb014bb8ccfc
+
+	measure 'Ref P90 (Python)' = IF ( COUNTROWS ( RefCategoryKPI ) = 1, SELECTEDVALUE ( RefCategoryKPI[P90] ) )
+		formatString: 0.000
+		displayFolder: 9 Validation
+		lineageTag: 72b2b467-ead7-5e70-af44-e236dad18ac5
+
+	measure 'Ref received rate (Python)' = IF ( COUNTROWS ( RefCategoryKPI ) = 1, SELECTEDVALUE ( RefCategoryKPI[ReceivedRate] ) )
+		formatString: 0.0000%
+		displayFolder: 9 Validation
+		lineageTag: a17de47e-a87a-5ffb-8dbd-6f984f39f767
+
+	measure 'DAX P50 unguarded' = CALCULATE ( PERCENTILE.INC ( FactItem[LeadTimeDays], 0.5 ), FactItem[InLeadTimeCohort] = TRUE () )
+		formatString: 0.000
+		displayFolder: 9 Validation
+		lineageTag: ac39c2cb-bc6b-58b9-893f-2588c1b2f5c0
+
+	measure 'DAX P90 unguarded' = CALCULATE ( PERCENTILE.INC ( FactItem[LeadTimeDays], 0.9 ), FactItem[InLeadTimeCohort] = TRUE () )
+		formatString: 0.000
+		displayFolder: 9 Validation
+		lineageTag: 9a7fcb7d-171b-59f7-9f92-835e35215ea3
+
+	measure 'Diff P50' = [DAX P50 unguarded] - [Ref P50 (Python)]
+		formatString: 0.000000
+		displayFolder: 9 Validation
+		lineageTag: 16440cae-2ed3-5085-b47c-3cef6e2e06ef
+
+	measure 'Diff P90' = [DAX P90 unguarded] - [Ref P90 (Python)]
+		formatString: 0.000000
+		displayFolder: 9 Validation
+		lineageTag: be631ffb-8b5a-5540-9346-005820d259f6
+
+	measure 'Diff received rate' = [Received rate] - [Ref received rate (Python)]
+		formatString: 0.000000
+		displayFolder: 9 Validation
+		lineageTag: ce55fca2-bf75-5d40-8a8b-b748a9f49539
+
+	/// Spend areas where DAX P50 differs from the validated Python table by more than 1e-6, or is blank on one side only (expected 0).
+	measure 'Category P50 mismatches' = SUMX ( RefCategoryKPI, VAR sa = RefCategoryKPI[SpendArea]  VAR refValue = RefCategoryKPI[P50] VAR daxValue = CALCULATE ( PERCENTILE.INC ( FactItem[LeadTimeDays], 0.5 ), FactItem[InLeadTimeCohort] = TRUE (), DimSpendArea[SpendArea] = sa ) RETURN IF ( ISBLANK ( daxValue ) <> ISBLANK ( refValue ) || ABS ( daxValue - refValue ) > 0.000001, 1, 0 ) )
+		formatString: 0
+		displayFolder: 9 Validation
+		lineageTag: 00d9c928-0de8-50c4-b424-a9061755f37a
+
+	measure 'Category P90 mismatches' = SUMX ( RefCategoryKPI, VAR sa = RefCategoryKPI[SpendArea]  VAR refValue = RefCategoryKPI[P90] VAR daxValue = CALCULATE ( PERCENTILE.INC ( FactItem[LeadTimeDays], 0.9 ), FactItem[InLeadTimeCohort] = TRUE (), DimSpendArea[SpendArea] = sa ) RETURN IF ( ISBLANK ( daxValue ) <> ISBLANK ( refValue ) || ABS ( daxValue - refValue ) > 0.000001, 1, 0 ) )
+		formatString: 0
+		displayFolder: 9 Validation
+		lineageTag: 9abda1b4-83bf-5e0a-831e-f7a6b6d7c555
+
+	measure 'Category received-rate mismatches' = SUMX ( RefCategoryKPI, VAR sa = RefCategoryKPI[SpendArea]  VAR refValue = RefCategoryKPI[ReceivedRate] VAR daxValue = CALCULATE ( DIVIDE ( CALCULATE ( COUNTROWS ( FactItem ), FactItem[InFollowUpCohort] = TRUE (), FactItem[ReceiptStatus] = "received" ), [Follow-up items] ), DimSpendArea[SpendArea] = sa ) RETURN IF ( ISBLANK ( daxValue ) <> ISBLANK ( refValue ) || ABS ( daxValue - refValue ) > 0.000001, 1, 0 ) )
+		formatString: 0
+		displayFolder: 9 Validation
+		lineageTag: 573a91e2-66c8-50a8-ac11-ce6df8615a6c
+
+	/// Cells where the DAX P90 differs from the precomputed bootstrap point estimate, or is blank on one side only (expected 0 of 460).
+	measure 'Vendor-cell P90 mismatches' = SUMX ( VendorCell, VAR sa = VendorCell[SpendArea] VAR v = VendorCell[VendorID] VAR refValue = VendorCell[VendorP90] VAR daxValue = CALCULATE ( PERCENTILE.INC ( FactItem[LeadTimeDays], 0.9 ), FactItem[InLeadTimeCohort] = TRUE (), FactItem[IsComparable] = TRUE (), DimSpendArea[SpendArea] = sa, DimVendor[VendorID] = v ) RETURN IF ( ISBLANK ( daxValue ) <> ISBLANK ( refValue ) || ABS ( daxValue - refValue ) > 0.000001, 1, 0 ) )
+		formatString: 0
+		displayFolder: 9 Validation
+		lineageTag: 3bce73f5-548c-5a0c-9821-080ccb07d3c1
+
+	measure 'Vendor cells checked' = COUNTROWS ( VendorCell )
+		formatString: 0
+		displayFolder: 9 Validation
+		lineageTag: 6c042fdd-3b35-5750-8245-ff720c16cc32
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: cca77c02-85cb-5a7a-a815-97d378c8974b
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				#table(type table [Placeholder = text], {})
+
+	annotation PBI_ResultType = Table
+

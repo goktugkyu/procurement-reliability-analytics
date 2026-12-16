@@ -1,0 +1,234 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "85b3ab0da299642afa83",
+  "position": {
+    "x": 16,
+    "y": 256,
+    "z": 11000,
+    "height": 456,
+    "width": 1248,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimSpendArea"
+                    }
+                  },
+                  "Property": "SpendArea"
+                }
+              },
+              "queryRef": "DimSpendArea.SpendArea",
+              "nativeQueryRef": "SpendArea"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "DAX P50 unguarded"
+                }
+              },
+              "queryRef": "_Measures.DAX P50 unguarded",
+              "nativeQueryRef": "DAX P50 unguarded"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Ref P50 (Python)"
+                }
+              },
+              "queryRef": "_Measures.Ref P50 (Python)",
+              "nativeQueryRef": "Ref P50 (Python)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Diff P50"
+                }
+              },
+              "queryRef": "_Measures.Diff P50",
+              "nativeQueryRef": "Diff P50"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "DAX P90 unguarded"
+                }
+              },
+              "queryRef": "_Measures.DAX P90 unguarded",
+              "nativeQueryRef": "DAX P90 unguarded"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Ref P90 (Python)"
+                }
+              },
+              "queryRef": "_Measures.Ref P90 (Python)",
+              "nativeQueryRef": "Ref P90 (Python)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Diff P90"
+                }
+              },
+              "queryRef": "_Measures.Diff P90",
+              "nativeQueryRef": "Diff P90"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Received rate"
+                }
+              },
+              "queryRef": "_Measures.Received rate",
+              "nativeQueryRef": "Received rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Ref received rate (Python)"
+                }
+              },
+              "queryRef": "_Measures.Ref received rate (Python)",
+              "nativeQueryRef": "Ref received rate (Python)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Diff received rate"
+                }
+              },
+              "queryRef": "_Measures.Diff received rate",
+              "nativeQueryRef": "Diff received rate"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Spend area: DAX vs Python reference (RefCategoryKPI related to DimSpendArea)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

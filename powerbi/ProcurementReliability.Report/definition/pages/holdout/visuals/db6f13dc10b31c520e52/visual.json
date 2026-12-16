@@ -1,0 +1,282 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "db6f13dc10b31c520e52",
+  "position": {
+    "x": 16,
+    "y": 456,
+    "z": 7000,
+    "height": 256,
+    "width": 856,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "HoldoutPolicy"
+                    }
+                  },
+                  "Property": "PolicyFamily"
+                }
+              },
+              "queryRef": "HoldoutPolicy.PolicyFamily",
+              "nativeQueryRef": "PolicyFamily",
+              "displayName": "Policy"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "HoldoutPolicy"
+                    }
+                  },
+                  "Property": "Percentile"
+                }
+              },
+              "queryRef": "HoldoutPolicy.Percentile",
+              "nativeQueryRef": "Percentile",
+              "displayName": "Pct"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Mean horizon (days)"
+                }
+              },
+              "queryRef": "_Measures.Mean horizon (days)",
+              "nativeQueryRef": "Mean horizon (days)",
+              "displayName": "Avg horizon (d)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Coverage, received only"
+                }
+              },
+              "queryRef": "_Measures.Coverage, received only",
+              "nativeQueryRef": "Coverage, received only",
+              "displayName": "Coverage, received"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Coverage, evaluable"
+                }
+              },
+              "queryRef": "_Measures.Coverage, evaluable",
+              "nativeQueryRef": "Coverage, evaluable",
+              "displayName": "Coverage, evaluable"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Mean early deviation (days)"
+                }
+              },
+              "queryRef": "_Measures.Mean early deviation (days)",
+              "nativeQueryRef": "Mean early deviation (days)",
+              "displayName": "Early dev (d)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Mean late deviation (days)"
+                }
+              },
+              "queryRef": "_Measures.Mean late deviation (days)",
+              "nativeQueryRef": "Mean late deviation (days)",
+              "displayName": "Late dev (d)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Share more than 7 days late"
+                }
+              },
+              "queryRef": "_Measures.Share more than 7 days late",
+              "nativeQueryRef": "Share more than 7 days late",
+              "displayName": ">7 d late"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Unresolved lateness lower bound (days)"
+                }
+              },
+              "queryRef": "_Measures.Unresolved lateness lower bound (days)",
+              "nativeQueryRef": "Unresolved lateness lower bound (days)",
+              "displayName": "Unresolved ≥ (d)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Holdout test lines"
+                }
+              },
+              "queryRef": "_Measures.Holdout test lines",
+              "nativeQueryRef": "Holdout test lines",
+              "displayName": "Test lines"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "HoldoutPolicy"
+                  }
+                },
+                "Property": "PolicyFamily"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Policy comparison (selected population)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Deviations only for the common population; unresolved = lower bound for never-received lines'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

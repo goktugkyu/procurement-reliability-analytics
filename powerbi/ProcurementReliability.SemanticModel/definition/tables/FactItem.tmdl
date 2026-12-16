@@ -1,0 +1,152 @@
+table FactItem
+	lineageTag: ce2bb4ef-75ad-5209-af9a-761e01321d35
+
+	column ItemKey
+		dataType: string
+		isHidden
+		lineageTag: 68d9c1a1-367a-5c17-bce1-6a5959b43fb3
+		summarizeBy: none
+		sourceColumn: ItemKey
+
+		annotation SummarizationSetBy = User
+
+	column PODocument
+		dataType: string
+		lineageTag: 16c2f55f-fafb-57b8-b4e9-9e5a0e60f1fa
+		summarizeBy: none
+		sourceColumn: PODocument
+
+		annotation SummarizationSetBy = User
+
+	column VendorID
+		dataType: string
+		isHidden
+		lineageTag: 37d99034-9fe5-52cd-924b-3004a48af263
+		summarizeBy: none
+		sourceColumn: VendorID
+
+		annotation SummarizationSetBy = User
+
+	column SpendArea
+		dataType: string
+		isHidden
+		lineageTag: f04c0313-2d8e-558f-88c4-9e66f769e171
+		summarizeBy: none
+		sourceColumn: SpendArea
+
+		annotation SummarizationSetBy = User
+
+	column SubSpendArea
+		dataType: string
+		lineageTag: 04a5261a-c9f8-5bbc-9c58-04cd287f4e42
+		summarizeBy: none
+		sourceColumn: SubSpendArea
+
+		annotation SummarizationSetBy = User
+
+	column POCreatedDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		isHidden
+		lineageTag: 4774320b-19ef-55b0-b7a2-a39e3bc7121a
+		summarizeBy: none
+		sourceColumn: POCreatedDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = User
+
+	column LeadTimeDays
+		dataType: double
+		formatString: 0.0
+		lineageTag: 4da86e88-83ce-590e-94ee-68d2647d1eba
+		summarizeBy: none
+		sourceColumn: LeadTimeDays
+
+		annotation SummarizationSetBy = User
+
+	column ReceiptStatus
+		dataType: string
+		lineageTag: e470d745-f415-5158-812f-6bdfdd1ea7b3
+		summarizeBy: none
+		sourceColumn: ReceiptStatus
+
+		annotation SummarizationSetBy = User
+
+	column InFollowUpCohort
+		dataType: boolean
+		lineageTag: 84869717-969f-5b80-a919-50fec9fc52d7
+		summarizeBy: none
+		sourceColumn: InFollowUpCohort
+
+		annotation SummarizationSetBy = User
+
+	column InLeadTimeCohort
+		dataType: boolean
+		lineageTag: 2a5dd7b5-655f-504a-b43f-ce9010e8020e
+		summarizeBy: none
+		sourceColumn: InLeadTimeCohort
+
+		annotation SummarizationSetBy = User
+
+	column IsComparable
+		dataType: boolean
+		lineageTag: 76c4ad68-9b7d-5ab0-a5ac-87325b856d7d
+		summarizeBy: none
+		sourceColumn: IsComparable
+
+		annotation SummarizationSetBy = User
+
+	column RetroCandidate
+		dataType: boolean
+		lineageTag: b78fdab3-b185-5f50-b763-8d98faa358c9
+		summarizeBy: none
+		sourceColumn: RetroCandidate
+
+		annotation SummarizationSetBy = User
+
+	column MultiDayReceiptPosting
+		dataType: boolean
+		lineageTag: f85a5a88-630f-5a1a-86f1-e9b090455279
+		summarizeBy: none
+		sourceColumn: MultiDayReceiptPosting
+
+		annotation SummarizationSetBy = User
+
+	column PriceChangeBeforeReceipt
+		dataType: boolean
+		lineageTag: dbac9b2e-ddfa-511f-bde5-f365724eee45
+		summarizeBy: none
+		sourceColumn: PriceChangeBeforeReceipt
+
+		annotation SummarizationSetBy = User
+
+	column QtyChangeBeforeReceipt
+		dataType: boolean
+		lineageTag: d2285352-44d7-5f86-a38e-b5ca2a99207d
+		summarizeBy: none
+		sourceColumn: QtyChangeBeforeReceipt
+
+		annotation SummarizationSetBy = User
+
+	column RecordedValueEUR
+		dataType: double
+		formatString: 0.0
+		lineageTag: b619921a-d0cf-5a9b-b29b-9c2fac8e156a
+		summarizeBy: none
+		sourceColumn: RecordedValueEUR
+
+		annotation SummarizationSetBy = User
+
+	partition FactItem = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "FactItem.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"ItemKey", type text}, {"PODocument", type text}, {"VendorID", type text}, {"SpendArea", type text}, {"SubSpendArea", type text}, {"POCreatedDate", type date}, {"LeadTimeDays", type number}, {"ReceiptStatus", type text}, {"InFollowUpCohort", type logical}, {"InLeadTimeCohort", type logical}, {"IsComparable", type logical}, {"RetroCandidate", type logical}, {"MultiDayReceiptPosting", type logical}, {"PriceChangeBeforeReceipt", type logical}, {"QtyChangeBeforeReceipt", type logical}, {"RecordedValueEUR", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

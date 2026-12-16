@@ -1,0 +1,141 @@
+table RefCategoryKPI
+	isHidden
+	lineageTag: e20d72af-14f7-5529-b847-ec62e5e5d135
+
+	column SpendArea
+		dataType: string
+		lineageTag: 22488188-7f34-594e-bc5f-498136453664
+		summarizeBy: none
+		sourceColumn: SpendArea
+
+		annotation SummarizationSetBy = User
+
+	column LeadTimeItems
+		dataType: int64
+		formatString: #,0
+		lineageTag: 0e028c83-906d-5a7e-8296-03af93ec97ac
+		summarizeBy: none
+		sourceColumn: LeadTimeItems
+
+		annotation SummarizationSetBy = User
+
+	column LeadTimePOs
+		dataType: int64
+		formatString: #,0
+		lineageTag: b317da7f-0195-5fc2-ae37-229b57854db1
+		summarizeBy: none
+		sourceColumn: LeadTimePOs
+
+		annotation SummarizationSetBy = User
+
+	column P50
+		dataType: double
+		formatString: 0.0
+		lineageTag: bf6a0528-9cc3-5ac5-8543-bc95c909c783
+		summarizeBy: none
+		sourceColumn: P50
+
+		annotation SummarizationSetBy = User
+
+	column P75
+		dataType: double
+		formatString: 0.0
+		lineageTag: 2672548d-ebf5-569a-8e3c-ed544b567a80
+		summarizeBy: none
+		sourceColumn: P75
+
+		annotation SummarizationSetBy = User
+
+	column P90
+		dataType: double
+		formatString: 0.0
+		lineageTag: 419a0446-213b-57ec-9c7f-f9ba4b1b68bf
+		summarizeBy: none
+		sourceColumn: P90
+
+		annotation SummarizationSetBy = User
+
+	column P95
+		dataType: double
+		formatString: 0.0
+		lineageTag: 1f2f7e6f-a67c-5359-9c1b-c59c092d8218
+		summarizeBy: none
+		sourceColumn: P95
+
+		annotation SummarizationSetBy = User
+
+	column PlanningSpread
+		dataType: double
+		formatString: 0.0
+		lineageTag: b19454b8-9e3c-59da-b114-54e1cf93d634
+		summarizeBy: none
+		sourceColumn: PlanningSpread
+
+		annotation SummarizationSetBy = User
+
+	column FollowUpItems
+		dataType: int64
+		formatString: #,0
+		lineageTag: d9a6153f-1683-5a2a-bd3b-d239297c784d
+		summarizeBy: none
+		sourceColumn: FollowUpItems
+
+		annotation SummarizationSetBy = User
+
+	column ReceivedRate
+		dataType: double
+		formatString: 0.0
+		lineageTag: 7088070b-d969-513d-9679-19853b355559
+		summarizeBy: none
+		sourceColumn: ReceivedRate
+
+		annotation SummarizationSetBy = User
+
+	column DeletedRate
+		dataType: double
+		formatString: 0.0
+		lineageTag: e13ae9ce-90fd-5943-b121-c95dd8186859
+		summarizeBy: none
+		sourceColumn: DeletedRate
+
+		annotation SummarizationSetBy = User
+
+	column OpenRate
+		dataType: double
+		formatString: 0.0
+		lineageTag: 31831a3c-b4d5-5ac8-8e58-2b891d552849
+		summarizeBy: none
+		sourceColumn: OpenRate
+
+		annotation SummarizationSetBy = User
+
+	column MultiDayRate
+		dataType: double
+		formatString: 0.0
+		lineageTag: 5d3d2f57-6ea5-58b1-8f94-d9f3fa4f33db
+		summarizeBy: none
+		sourceColumn: MultiDayRate
+
+		annotation SummarizationSetBy = User
+
+	column RecordedValueEUR
+		dataType: double
+		formatString: 0.0
+		lineageTag: 49dab87c-cf43-519f-94bd-349df7757a13
+		summarizeBy: none
+		sourceColumn: RecordedValueEUR
+
+		annotation SummarizationSetBy = User
+
+	partition RefCategoryKPI = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "RefCategoryKPI.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"SpendArea", type text}, {"LeadTimeItems", Int64.Type}, {"LeadTimePOs", Int64.Type}, {"P50", type number}, {"P75", type number}, {"P90", type number}, {"P95", type number}, {"PlanningSpread", type number}, {"FollowUpItems", Int64.Type}, {"ReceivedRate", type number}, {"DeletedRate", type number}, {"OpenRate", type number}, {"MultiDayRate", type number}, {"RecordedValueEUR", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

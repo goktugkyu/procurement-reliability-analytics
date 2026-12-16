@@ -1,0 +1,113 @@
+table HoldoutCategoryP90
+	lineageTag: 9ebd3693-a50c-5cab-8149-d53b451d7fa0
+
+	column SpendArea
+		dataType: string
+		lineageTag: c0bfaacc-0262-5a87-b752-b8ca2e62ce79
+		summarizeBy: none
+		sourceColumn: SpendArea
+
+		annotation SummarizationSetBy = User
+
+	column TestLines
+		dataType: int64
+		formatString: #,0
+		lineageTag: 90e8ab05-6c34-5266-8944-9e8a6736fcd6
+		summarizeBy: none
+		sourceColumn: TestLines
+
+		annotation SummarizationSetBy = User
+
+	column Within
+		dataType: int64
+		formatString: #,0
+		lineageTag: fb7a0fe9-1930-505c-af1c-2c4bbb7a5013
+		summarizeBy: none
+		sourceColumn: Within
+
+		annotation SummarizationSetBy = User
+
+	column Beyond
+		dataType: int64
+		formatString: #,0
+		lineageTag: 206a315c-2494-599a-8f86-21148b50cb37
+		summarizeBy: none
+		sourceColumn: Beyond
+
+		annotation SummarizationSetBy = User
+
+	column NoReceiptLate
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8d1ba1d2-1eaf-5509-8a2d-cd595c144c99
+		summarizeBy: none
+		sourceColumn: NoReceiptLate
+
+		annotation SummarizationSetBy = User
+
+	column Insufficient
+		dataType: int64
+		formatString: #,0
+		lineageTag: de54ce6f-5c1f-50fc-98c8-f01681db991b
+		summarizeBy: none
+		sourceColumn: Insufficient
+
+		annotation SummarizationSetBy = User
+
+	column DeletedAmbiguous
+		dataType: int64
+		formatString: #,0
+		lineageTag: 6a37993e-2684-5ed8-87f2-41fc0c5eb75d
+		summarizeBy: none
+		sourceColumn: DeletedAmbiguous
+
+		annotation SummarizationSetBy = User
+
+	column CoverageReceivedOnly
+		dataType: double
+		formatString: 0.0
+		lineageTag: 8e36d7ae-072c-58cc-a628-9d5ab05e5e1b
+		summarizeBy: none
+		sourceColumn: CoverageReceivedOnly
+
+		annotation SummarizationSetBy = User
+
+	column CoverageEvaluable
+		dataType: double
+		formatString: 0.0
+		lineageTag: 762ef694-9640-5054-b376-6eae2c609934
+		summarizeBy: none
+		sourceColumn: CoverageEvaluable
+
+		annotation SummarizationSetBy = User
+
+	column TrainP90Days
+		dataType: double
+		formatString: 0.0
+		lineageTag: ab7b14be-33d2-5241-9819-b7936d05fd61
+		summarizeBy: none
+		sourceColumn: TrainP90Days
+
+		annotation SummarizationSetBy = User
+
+	column TrainItems
+		dataType: int64
+		formatString: #,0
+		lineageTag: a82c3e79-8f96-577a-ae72-459993e83325
+		summarizeBy: none
+		sourceColumn: TrainItems
+
+		annotation SummarizationSetBy = User
+
+	partition HoldoutCategoryP90 = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "HoldoutCategoryP90.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"SpendArea", type text}, {"TestLines", Int64.Type}, {"Within", Int64.Type}, {"Beyond", Int64.Type}, {"NoReceiptLate", Int64.Type}, {"Insufficient", Int64.Type}, {"DeletedAmbiguous", Int64.Type}, {"CoverageReceivedOnly", type number}, {"CoverageEvaluable", type number}, {"TrainP90Days", type number}, {"TrainItems", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
